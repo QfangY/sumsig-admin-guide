@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>双兴风采 · 双兴供应链 · 管理后台操作手册</title>
+  <meta name="description" content="小程序双兴风采：作品列表、作品详情、发布 / 编辑、块内容、发布与删除。">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff">
+  <script>
+    (function () {
+      try {
+        var key = 'sumsig-doc-theme';
+        var saved = localStorage.getItem(key);
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+      } catch (error) { /* 浏览器禁用本地存储时按浅色显示 */ }
+    })();
+  </script>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="page-mini-works">
+  <a class="skip-link" href="#content">跳到正文</a>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="手册目录">
+      <a class="brand" href="index.html" aria-label="返回手册首页">
+        <img class="brand-logo" src="assets/logo.png" alt="" width="42" height="42">
+        <span class="brand-text"><strong>SUMSIG</strong><small>管理后台操作手册</small></span>
+      </a>
+      <nav class="sidebar-nav" aria-label="手册目录"><section class="nav-group">
+        <div class="nav-group-title">开始使用</div>
+        <nav class="nav-links" aria-label="开始使用"><a class="nav-link" href="index.html">首页</a>
+<a class="nav-link" href="start.html">快速开始</a>
+<a class="nav-link" href="login.html">登录与账号</a>
+<a class="nav-link" href="interface.html">界面说明</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">日常操作</div>
+        <nav class="nav-links" aria-label="日常操作"><a class="nav-link" href="howto-products.html">上架新商品</a>
+<a class="nav-link" href="howto-orders.html">处理订单</a>
+<a class="nav-link" href="howto-payout.html">给工长结算返利</a>
+<a class="nav-link" href="howto-partners.html">管理合作商</a>
+<a class="nav-link" href="howto-staff.html">员工与权限</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">主站模块</div>
+        <nav class="nav-links" aria-label="主站模块"><a class="nav-link" href="overview.html">数据概览</a>
+<a class="nav-link" href="partners.html">合作管理</a>
+<a class="nav-link" href="workers.html">工长管理</a>
+<a class="nav-link" href="users.html">用户管理</a>
+<a class="nav-link" href="groups.html">群聊管理</a>
+<a class="nav-link" href="goods.html">商品管理</a>
+<a class="nav-link" href="orders.html">订单管理</a>
+<a class="nav-link" href="oplogs.html">操作日志</a>
+<a class="nav-link" href="settings.html">内容与设置</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">其他站点</div>
+        <nav class="nav-links" aria-label="其他站点"><a class="nav-link" href="keeper.html">识货之君</a>
+<a class="nav-link" href="partner.html">商家站</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">其他</div>
+        <nav class="nav-links" aria-label="其他"><a class="nav-link" href="faq.html">常见问题</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">小程序 · 员工端</div>
+        <nav class="nav-links" aria-label="小程序 · 员工端"><a class="nav-link" href="mini-overview.html">员工端总览</a>
+<a class="nav-link" href="mini-workbench.html">工作台</a>
+<a class="nav-link" href="mini-orders.html">订单管理</a>
+<a class="nav-link" href="mini-order-detail.html">订单详情</a>
+<a class="nav-link" href="mini-messages.html">消息</a>
+<a class="nav-link" href="mini-chat.html">会话页</a>
+<a class="nav-link" href="mini-groups.html">建群与群设置</a>
+<a class="nav-link" href="mini-review.html">申请审核</a>
+<a class="nav-link is-active" href="mini-works.html" aria-current="page">双兴风采</a>
+<a class="nav-link" href="mini-worksheet.html">施工单</a></nav>
+      </section></nav>
+      <div class="sidebar-foot">
+        <span class="doc-version">更新于 2026 年 12 月</span>
+        <a class="sidebar-repo" href="https://github.com/QfangY/sumsig-admin-guide" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+      </div>
+    </aside>
+    <div class="view">
+      <header class="topbar">
+        <button class="menu-button" id="menu-button" type="button" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="breadcrumb" aria-label="当前位置"><a href="index.html">首页</a><span class="crumb-sep">/</span><span>小程序 · 员工端</span><span class="crumb-sep">/</span><span class="crumb-current">双兴风采</span></nav>
+      <div class="topbar-actions">
+        <span class="demo-badge" title="页面中所有姓名、电话、金额等均为虚构演示数据">演示数据</span>
+        <button class="search-button" id="search-open" type="button" aria-label="搜索文档">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+          <span>搜索文档</span><kbd>Ctrl K</kbd>
+        </button>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换到深色主题" title="切换到深色主题">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 7 7 0 1 0 20 15.5z"></path></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>
+        </button>
+      </div>
+      </header>
+      <div class="page-wrap">
+        <main id="content" class="content">
+          <header class="doc-head">
+            <p class="eyebrow">小程序 · 员工端</p>
+            <h1>双兴风采</h1>
+            <p class="lead">员工可以查看双兴风采作品，也可以从列表右下角的「＋」发布图文、视频或音乐内容；作者本人或员工可以删除作品。</p>
+          </header>
+          
+  <div class="phone-grid"><figure class="phone-figure">
+      <a class="phone-link" href="assets/images/mini-works.webp" data-zoom data-caption="示意图｜双兴风采列表（员工右下角有发布按钮）">
+        <img src="assets/images/mini-works.webp" alt="示意图｜双兴风采列表（员工右下角有发布按钮）" loading="lazy" width="780" height="1688">
+      </a>
+      <figcaption>示意图｜双兴风采列表（员工右下角有发布按钮）</figcaption>
+    </figure><figure class="phone-figure">
+      <a class="phone-link" href="assets/images/mini-work-edit.webp" data-zoom data-caption="示意图｜发布风采：封面、标题与内容块">
+        <img src="assets/images/mini-work-edit.webp" alt="示意图｜发布风采：封面、标题与内容块" loading="lazy" width="780" height="1688">
+      </a>
+      <figcaption>示意图｜发布风采：封面、标题与内容块</figcaption>
+    </figure></div>
+  <h2 id="list">作品列表</h2>
+  <ul>
+    <li>入口：首页「双兴风采 → 查看全部」。</li>
+    <li>每行显示封面、标题、摘要、作者与日期；多图作品在封面右上显示图片数量。</li>
+    <li>点整行进入作品详情；列表底部点【展开更多作品】继续加载。</li>
+    <li><strong>员工专属：</strong>右下角黑色圆形【＋】进入发布页。</li>
+  </ul>
+  <h2 id="detail">作品详情</h2>
+  <p>顶部是封面大图与标题、作者、日期。正文按发布时的顺序显示文本、图片、视频、音乐块：图片可点开大图，视频就地播放，音乐显示唱片卡片可试听。作者本人或员工可在底部看到【删除作品】。</p>
+  <h2 id="edit">发布作品</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>项目</th><th>填写说明</th></tr></thead>
+    <tbody><tr><td>封面</td><td>必填；点【添加封面】选择图片；已选封面右上角 × 可删除重选</td></tr><tr><td>标题</td><td>必填，最多 68 字，右下角实时显示字数</td></tr><tr><td>文本块</td><td>在输入框中输入正文</td></tr><tr><td>图片块</td><td>点方框选择图片，可插在任意内容块位置</td></tr><tr><td>视频块</td><td>粘贴视频链接后点【转换】，自动变成可播放的视频卡片</td></tr><tr><td>音乐块</td><td>选择封面、填写「歌名-歌手」并粘贴歌曲链接，点【转换】后显示唱片卡片</td></tr><tr><td>添加内容</td><td>底部工具条依次为 文本 / 图片 / 视频 / 音乐；点一下添加一个内容块</td></tr><tr><td>删除内容块</td><td>每个块右上角 × 删除该块</td></tr><tr><td>发布</td><td>右下角圆形【发布】；发布中会显示进度，成功后提示「发布成功」</td></tr><tr><td>草稿</td><td>未发布内容会保存在本机草稿中，下次进入可继续编辑</td></tr></tbody>
+  </table></div>
+  <p>发布前会校验：必须有封面、有标题、至少有一段内容。缺少任一项时会提示并停在当前页。</p>
+  <div class="callout is-note"><div class="callout-title">发布内容的权限</div><p>只有员工可以发布作品；员工可以删除作品。发布的内容会出现在首页「双兴风采」和作品列表中，请确认文字和图片适合公开。</p></div>
+  
+          <nav class="pager" aria-label="上下页"><a class="pager-card pager-prev" href="mini-review.html">
+        <small>← 上一页</small>
+        <strong>申请审核</strong>
+      </a><a class="pager-card pager-next" href="mini-worksheet.html">
+        <small>下一页 →</small>
+        <strong>施工单</strong>
+      </a></nav>
+        </main>
+        <aside class="toc" id="toc" aria-label="本页目录"></aside>
+      </div>
+      <footer class="site-footer">
+        <span>双兴供应链 · 管理后台操作手册 · 双兴供应链（SUMSIG）</span>
+        <span>截图使用虚构演示数据 · 更新于 2026 年 12 月</span>
+        <a href="https://github.com/QfangY/sumsig-admin-guide" target="_blank" rel="noopener">GitHub</a>
+      </footer>
+    </div>
+  </div>
+  <div class="nav-backdrop" id="nav-backdrop" hidden></div>
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="查看大图">
+    <button class="lightbox-close" type="button" aria-label="关闭大图">×</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+  <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="搜索文档">
+    <div class="search-panel">
+      <div class="search-head">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+        <input id="search-input" type="search" placeholder="搜索功能、操作或页面名称…" autocomplete="off" aria-label="搜索关键词">
+        <button class="search-close" id="search-close" type="button" aria-label="关闭搜索">Esc</button>
+      </div>
+      <div class="search-results" id="search-results" aria-live="polite"></div>
+      <p class="search-hint">例如：上架商品、工长返利、结算、合作商、识货之君</p>
+    </div>
+  </div>
+  <button class="to-top" id="to-top" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

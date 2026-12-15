@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>申请审核 · 双兴供应链 · 管理后台操作手册</title>
+  <meta name="description" content="小程序工长接单申请审核：申请列表、详情、通过 / 不通过、删除记录与结果。">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff">
+  <script>
+    (function () {
+      try {
+        var key = 'sumsig-doc-theme';
+        var saved = localStorage.getItem(key);
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+      } catch (error) { /* 浏览器禁用本地存储时按浅色显示 */ }
+    })();
+  </script>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="page-mini-review">
+  <a class="skip-link" href="#content">跳到正文</a>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="手册目录">
+      <a class="brand" href="index.html" aria-label="返回手册首页">
+        <img class="brand-logo" src="assets/logo.png" alt="" width="42" height="42">
+        <span class="brand-text"><strong>SUMSIG</strong><small>管理后台操作手册</small></span>
+      </a>
+      <nav class="sidebar-nav" aria-label="手册目录"><section class="nav-group">
+        <div class="nav-group-title">开始使用</div>
+        <nav class="nav-links" aria-label="开始使用"><a class="nav-link" href="index.html">首页</a>
+<a class="nav-link" href="start.html">快速开始</a>
+<a class="nav-link" href="login.html">登录与账号</a>
+<a class="nav-link" href="interface.html">界面说明</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">日常操作</div>
+        <nav class="nav-links" aria-label="日常操作"><a class="nav-link" href="howto-products.html">上架新商品</a>
+<a class="nav-link" href="howto-orders.html">处理订单</a>
+<a class="nav-link" href="howto-payout.html">给工长结算返利</a>
+<a class="nav-link" href="howto-partners.html">管理合作商</a>
+<a class="nav-link" href="howto-staff.html">员工与权限</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">主站模块</div>
+        <nav class="nav-links" aria-label="主站模块"><a class="nav-link" href="overview.html">数据概览</a>
+<a class="nav-link" href="partners.html">合作管理</a>
+<a class="nav-link" href="workers.html">工长管理</a>
+<a class="nav-link" href="users.html">用户管理</a>
+<a class="nav-link" href="groups.html">群聊管理</a>
+<a class="nav-link" href="goods.html">商品管理</a>
+<a class="nav-link" href="orders.html">订单管理</a>
+<a class="nav-link" href="oplogs.html">操作日志</a>
+<a class="nav-link" href="settings.html">内容与设置</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">其他站点</div>
+        <nav class="nav-links" aria-label="其他站点"><a class="nav-link" href="keeper.html">识货之君</a>
+<a class="nav-link" href="partner.html">商家站</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">其他</div>
+        <nav class="nav-links" aria-label="其他"><a class="nav-link" href="faq.html">常见问题</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">小程序 · 员工端</div>
+        <nav class="nav-links" aria-label="小程序 · 员工端"><a class="nav-link" href="mini-overview.html">员工端总览</a>
+<a class="nav-link" href="mini-workbench.html">工作台</a>
+<a class="nav-link" href="mini-orders.html">订单管理</a>
+<a class="nav-link" href="mini-order-detail.html">订单详情</a>
+<a class="nav-link" href="mini-messages.html">消息</a>
+<a class="nav-link" href="mini-chat.html">会话页</a>
+<a class="nav-link" href="mini-groups.html">建群与群设置</a>
+<a class="nav-link is-active" href="mini-review.html" aria-current="page">申请审核</a>
+<a class="nav-link" href="mini-works.html">双兴风采</a>
+<a class="nav-link" href="mini-worksheet.html">施工单</a></nav>
+      </section></nav>
+      <div class="sidebar-foot">
+        <span class="doc-version">更新于 2026 年 12 月</span>
+        <a class="sidebar-repo" href="https://github.com/QfangY/sumsig-admin-guide" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+      </div>
+    </aside>
+    <div class="view">
+      <header class="topbar">
+        <button class="menu-button" id="menu-button" type="button" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="breadcrumb" aria-label="当前位置"><a href="index.html">首页</a><span class="crumb-sep">/</span><span>小程序 · 员工端</span><span class="crumb-sep">/</span><span class="crumb-current">申请审核</span></nav>
+      <div class="topbar-actions">
+        <span class="demo-badge" title="页面中所有姓名、电话、金额等均为虚构演示数据">演示数据</span>
+        <button class="search-button" id="search-open" type="button" aria-label="搜索文档">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+          <span>搜索文档</span><kbd>Ctrl K</kbd>
+        </button>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换到深色主题" title="切换到深色主题">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 7 7 0 1 0 20 15.5z"></path></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>
+        </button>
+      </div>
+      </header>
+      <div class="page-wrap">
+        <main id="content" class="content">
+          <header class="doc-head">
+            <p class="eyebrow">小程序 · 员工端</p>
+            <h1>申请审核</h1>
+            <p class="lead">有审核员权限的员工，在「消息 → 申请」处理工长接单申请。通过后申请人进入工长名单，驳回会通知申请人并保留记录。</p>
+          </header>
+          
+  <div class="phone-grid is-single"><figure class="phone-figure">
+      <a class="phone-link" href="assets/images/mini-worker-apply.webp" data-zoom data-caption="示意图｜工长接单申请详情（待审核）">
+        <img src="assets/images/mini-worker-apply.webp" alt="示意图｜工长接单申请详情（待审核）" loading="lazy" width="780" height="1688">
+      </a>
+      <figcaption>示意图｜工长接单申请详情（待审核）</figcaption>
+    </figure></div>
+  <h2 id="entry">进入审核</h2>
+  <ul>
+    <li>只有同时在<strong>员工名单</strong>和后台<strong>「工长管理 → 审核管理」审核员名单</strong>里的账号，才会在「消息」里看到【申请】分类。</li>
+    <li>在「申请」里按<strong>待审核 / 已审核</strong>分组；点申请行进入详情。</li>
+    <li>详情顶部显示头像、填写的姓名、专属序列号与状态徽章（待审核 / 已通过 / 拒绝申请）。</li>
+  </ul>
+  <h2 id="info">申请信息</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>字段</th><th>说明</th></tr></thead>
+    <tbody><tr><td>姓名 / 联系电话</td><td>申请时填写的姓名与电话</td></tr><tr><td>专属序列号</td><td>系统为该用户分配的唯一编号</td></tr><tr><td>当前长期工作地</td><td>申请的常驻/施工城市</td></tr><tr><td>技能或资源</td><td>申请人填写的经验、工种或资源，可多行</td></tr><tr><td>提交时间</td><td>申请提交时间；审核后还会显示审核时间</td></tr></tbody>
+  </table></div>
+  <h2 id="actions">底部两个选项</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>按钮</th><th>结果</th></tr></thead>
+    <tbody><tr><td>申请通过</td><td>立即把申请人加入工长名单；对方下次进入小程序即拥有工长身份，并收到审核结果通知</td></tr><tr><td>审核不通过</td><td>保留申请记录并通知申请人审核失败；申请人可修改后重新提交</td></tr></tbody>
+  </table></div>
+  <p>审核完成后，待审核的两个按钮会消失，页面保留审核结果；申请行会从「待审核」移到「已审核」。</p>
+  <div class="callout is-warn"><div class="callout-title">审核员资格要保住</div><p>审核员被移出员工名单后，审核员资格也会失效，届时看不到【申请】分类。需要调整时请到主站「工长管理 → 审核管理」。</p></div>
+  
+          <nav class="pager" aria-label="上下页"><a class="pager-card pager-prev" href="mini-groups.html">
+        <small>← 上一页</small>
+        <strong>建群与群设置</strong>
+      </a><a class="pager-card pager-next" href="mini-works.html">
+        <small>下一页 →</small>
+        <strong>双兴风采</strong>
+      </a></nav>
+        </main>
+        <aside class="toc" id="toc" aria-label="本页目录"></aside>
+      </div>
+      <footer class="site-footer">
+        <span>双兴供应链 · 管理后台操作手册 · 双兴供应链（SUMSIG）</span>
+        <span>截图使用虚构演示数据 · 更新于 2026 年 12 月</span>
+        <a href="https://github.com/QfangY/sumsig-admin-guide" target="_blank" rel="noopener">GitHub</a>
+      </footer>
+    </div>
+  </div>
+  <div class="nav-backdrop" id="nav-backdrop" hidden></div>
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="查看大图">
+    <button class="lightbox-close" type="button" aria-label="关闭大图">×</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+  <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="搜索文档">
+    <div class="search-panel">
+      <div class="search-head">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+        <input id="search-input" type="search" placeholder="搜索功能、操作或页面名称…" autocomplete="off" aria-label="搜索关键词">
+        <button class="search-close" id="search-close" type="button" aria-label="关闭搜索">Esc</button>
+      </div>
+      <div class="search-results" id="search-results" aria-live="polite"></div>
+      <p class="search-hint">例如：上架商品、工长返利、结算、合作商、识货之君</p>
+    </div>
+  </div>
+  <button class="to-top" id="to-top" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

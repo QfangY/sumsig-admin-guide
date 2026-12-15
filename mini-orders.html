@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>订单管理 · 双兴供应链 · 管理后台操作手册</title>
+  <meta name="description" content="小程序员工订单管理：状态标签、搜索、订单卡片选项、发货方式、确认收款与确认完成。">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff">
+  <script>
+    (function () {
+      try {
+        var key = 'sumsig-doc-theme';
+        var saved = localStorage.getItem(key);
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+      } catch (error) { /* 浏览器禁用本地存储时按浅色显示 */ }
+    })();
+  </script>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="page-mini-orders">
+  <a class="skip-link" href="#content">跳到正文</a>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="手册目录">
+      <a class="brand" href="index.html" aria-label="返回手册首页">
+        <img class="brand-logo" src="assets/logo.png" alt="" width="42" height="42">
+        <span class="brand-text"><strong>SUMSIG</strong><small>管理后台操作手册</small></span>
+      </a>
+      <nav class="sidebar-nav" aria-label="手册目录"><section class="nav-group">
+        <div class="nav-group-title">开始使用</div>
+        <nav class="nav-links" aria-label="开始使用"><a class="nav-link" href="index.html">首页</a>
+<a class="nav-link" href="start.html">快速开始</a>
+<a class="nav-link" href="login.html">登录与账号</a>
+<a class="nav-link" href="interface.html">界面说明</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">日常操作</div>
+        <nav class="nav-links" aria-label="日常操作"><a class="nav-link" href="howto-products.html">上架新商品</a>
+<a class="nav-link" href="howto-orders.html">处理订单</a>
+<a class="nav-link" href="howto-payout.html">给工长结算返利</a>
+<a class="nav-link" href="howto-partners.html">管理合作商</a>
+<a class="nav-link" href="howto-staff.html">员工与权限</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">主站模块</div>
+        <nav class="nav-links" aria-label="主站模块"><a class="nav-link" href="overview.html">数据概览</a>
+<a class="nav-link" href="partners.html">合作管理</a>
+<a class="nav-link" href="workers.html">工长管理</a>
+<a class="nav-link" href="users.html">用户管理</a>
+<a class="nav-link" href="groups.html">群聊管理</a>
+<a class="nav-link" href="goods.html">商品管理</a>
+<a class="nav-link" href="orders.html">订单管理</a>
+<a class="nav-link" href="oplogs.html">操作日志</a>
+<a class="nav-link" href="settings.html">内容与设置</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">其他站点</div>
+        <nav class="nav-links" aria-label="其他站点"><a class="nav-link" href="keeper.html">识货之君</a>
+<a class="nav-link" href="partner.html">商家站</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">其他</div>
+        <nav class="nav-links" aria-label="其他"><a class="nav-link" href="faq.html">常见问题</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">小程序 · 员工端</div>
+        <nav class="nav-links" aria-label="小程序 · 员工端"><a class="nav-link" href="mini-overview.html">员工端总览</a>
+<a class="nav-link" href="mini-workbench.html">工作台</a>
+<a class="nav-link is-active" href="mini-orders.html" aria-current="page">订单管理</a>
+<a class="nav-link" href="mini-order-detail.html">订单详情</a>
+<a class="nav-link" href="mini-messages.html">消息</a>
+<a class="nav-link" href="mini-chat.html">会话页</a>
+<a class="nav-link" href="mini-groups.html">建群与群设置</a>
+<a class="nav-link" href="mini-review.html">申请审核</a>
+<a class="nav-link" href="mini-works.html">双兴风采</a>
+<a class="nav-link" href="mini-worksheet.html">施工单</a></nav>
+      </section></nav>
+      <div class="sidebar-foot">
+        <span class="doc-version">更新于 2026 年 12 月</span>
+        <a class="sidebar-repo" href="https://github.com/QfangY/sumsig-admin-guide" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+      </div>
+    </aside>
+    <div class="view">
+      <header class="topbar">
+        <button class="menu-button" id="menu-button" type="button" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="breadcrumb" aria-label="当前位置"><a href="index.html">首页</a><span class="crumb-sep">/</span><span>小程序 · 员工端</span><span class="crumb-sep">/</span><span class="crumb-current">订单管理</span></nav>
+      <div class="topbar-actions">
+        <span class="demo-badge" title="页面中所有姓名、电话、金额等均为虚构演示数据">演示数据</span>
+        <button class="search-button" id="search-open" type="button" aria-label="搜索文档">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+          <span>搜索文档</span><kbd>Ctrl K</kbd>
+        </button>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换到深色主题" title="切换到深色主题">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 7 7 0 1 0 20 15.5z"></path></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>
+        </button>
+      </div>
+      </header>
+      <div class="page-wrap">
+        <main id="content" class="content">
+          <header class="doc-head">
+            <p class="eyebrow">小程序 · 员工端</p>
+            <h1>订单管理</h1>
+            <p class="lead">员工从底部「订单」进入全量订单管理。这里可以搜索订单、按状态筛选、确认收款、发货、确认完成和取消订单。</p>
+          </header>
+          
+  <div class="phone-grid"><figure class="phone-figure">
+      <a class="phone-link" href="assets/images/mini-orders.webp" data-zoom data-caption="示意图｜订单管理列表">
+        <img src="assets/images/mini-orders.webp" alt="示意图｜订单管理列表" loading="lazy" width="780" height="1688">
+      </a>
+      <figcaption>示意图｜订单管理列表</figcaption>
+    </figure><figure class="phone-figure">
+      <a class="phone-link" href="assets/images/mini-ship-modes.webp" data-zoom data-caption="示意图｜发货：选择发货方式">
+        <img src="assets/images/mini-ship-modes.webp" alt="示意图｜发货：选择发货方式" loading="lazy" width="780" height="1688">
+      </a>
+      <figcaption>示意图｜发货：选择发货方式</figcaption>
+    </figure><figure class="phone-figure">
+      <a class="phone-link" href="assets/images/mini-ship-confirm.webp" data-zoom data-caption="示意图｜发货：填写快递公司和物流单号">
+        <img src="assets/images/mini-ship-confirm.webp" alt="示意图｜发货：填写快递公司和物流单号" loading="lazy" width="780" height="1688">
+      </a>
+      <figcaption>示意图｜发货：填写快递公司和物流单号</figcaption>
+    </figure></div>
+  <h2 id="header">顶部搜索与状态标签</h2>
+  <ul>
+    <li><strong>搜索：</strong>输入订单号、收货人、手机号或商品名查找；有内容时右侧出现清除按钮。</li>
+    <li><strong>状态标签：</strong>全部 / 待付款 / 待收货 / 已完成，括号里是数量。待收货是「已支付 + 已发货」的复合态；已退全款的订单不计入待收货。</li>
+    <li><strong>员工没有「评价」档</strong>（评价是买家「我的订单」里的档位）。</li>
+  </ul>
+  <h2 id="card">订单卡片上的内容</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>位置</th><th>显示 / 操作</th></tr></thead>
+    <tbody><tr><td>订单号行</td><td>订单号、已支付未发货时的状态徽标和总计、待完成订单的「删除订单」（仅买家）</td></tr><tr><td>缩略图</td><td>商品封面横排，图片底部显示「单价 × 数量」；可左右滑动</td></tr><tr><td>金额行</td><td>待付款 / 待收货等状态、取消订单、确认收款、总计、已退、优惠、实付（有值才显示）</td></tr><tr><td>员工操作行</td><td>开始发货（已支付）、确认完成（已发货）</td></tr><tr><td>物流行</td><td>快递单号 / 物流信息；【轨迹】看物流详情，【复制】复制单号</td></tr><tr><td>发货中</td><td>选择「管家婆发货」后显示，等待回传期间不再出现开始发货</td></tr></tbody>
+  </table></div>
+  <h2 id="buttons">员工可用按钮</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>按钮</th><th>出现条件</th><th>作用</th></tr></thead>
+    <tbody><tr><td>确认收款</td><td>待付款、且员工还没确认收款</td><td>先弹「运费和施工费已确认？」确认；确认后按钮消失，买家才能支付</td></tr><tr><td>取消订单</td><td>待付款（员工管理视角）</td><td>取消这张待付款订单；操作前先与业主确认</td></tr><tr><td>开始发货</td><td>已支付且尚未发货</td><td>展开发货方式选择</td></tr><tr><td>确认完成</td><td>已发货</td><td>把订单标记为已完成；买家端会显示已收货，并按规则结算一级 / 二级返点</td></tr><tr><td>轨迹</td><td>快递发货的已发货 / 已完成订单</td><td>查看物流详情；【复制】只复制单号</td></tr><tr><td>点卡片进入详情</td><td>所有订单</td><td>进入员工管理视角的订单详情，继续做费用、商品、施工单等操作</td></tr></tbody>
+  </table></div>
+  <div class="callout is-note"><div class="callout-title">发货入口在列表卡片上</div><p>【开始发货】在订单列表卡片里，不在订单详情页。详情页负责收货信息、费用、商品明细、施工单与退款。</p></div>
+
+  <h2 id="ship">发货步骤</h2>
+  <ol class="steps"><li>在已支付订单的卡片右下角点【开始发货】。</li><li>在同一行选择发货方式：填写物流单 / 业主自提 / 跑腿送货 / 管家婆发货，点【下一步】。</li><li>按所选方式填写信息，再点【确认发货】。</li></ol>
+  <div class="table-wrap"><table>
+    <thead><tr><th>发货方式</th><th>要填什么</th><th>确认后</th></tr></thead>
+    <tbody><tr><td>填写物流单</td><td>从固定下拉选择快递公司（顺丰、中通、圆通、申通、韵达、京东、德邦、极兔、EMS 等）+ 物流单号；单号前缀会自动识别快递公司，仍可手动改</td><td>订单变为已发货，并同步给微信物流</td></tr><tr><td>业主自提</td><td>一句选填说明，例如「业主已到店提货」</td><td>订单变为已发货</td></tr><tr><td>跑腿送货</td><td>一句选填说明，例如「已交给跑腿师傅 138…」</td><td>订单变为已发货</td></tr><tr><td>管家婆发货</td><td>不需要填单号；点【确认（等待）】</td><td>订单先进入「发货中」，等管家婆回传实际单号或说明后自动变为已发货</td></tr></tbody>
+  </table></div>
+  <p>物流单号要求为 8–24 位字母 / 数字，可带短横线。确认成功后页面会提示「已发货，微信已同步」。如果发货方式填错，需要重新处理请联系系统负责人；不要重复发货。</p>
+  
+          <nav class="pager" aria-label="上下页"><a class="pager-card pager-prev" href="mini-workbench.html">
+        <small>← 上一页</small>
+        <strong>工作台</strong>
+      </a><a class="pager-card pager-next" href="mini-order-detail.html">
+        <small>下一页 →</small>
+        <strong>订单详情</strong>
+      </a></nav>
+        </main>
+        <aside class="toc" id="toc" aria-label="本页目录"></aside>
+      </div>
+      <footer class="site-footer">
+        <span>双兴供应链 · 管理后台操作手册 · 双兴供应链（SUMSIG）</span>
+        <span>截图使用虚构演示数据 · 更新于 2026 年 12 月</span>
+        <a href="https://github.com/QfangY/sumsig-admin-guide" target="_blank" rel="noopener">GitHub</a>
+      </footer>
+    </div>
+  </div>
+  <div class="nav-backdrop" id="nav-backdrop" hidden></div>
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="查看大图">
+    <button class="lightbox-close" type="button" aria-label="关闭大图">×</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+  <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="搜索文档">
+    <div class="search-panel">
+      <div class="search-head">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+        <input id="search-input" type="search" placeholder="搜索功能、操作或页面名称…" autocomplete="off" aria-label="搜索关键词">
+        <button class="search-close" id="search-close" type="button" aria-label="关闭搜索">Esc</button>
+      </div>
+      <div class="search-results" id="search-results" aria-live="polite"></div>
+      <p class="search-hint">例如：上架商品、工长返利、结算、合作商、识货之君</p>
+    </div>
+  </div>
+  <button class="to-top" id="to-top" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

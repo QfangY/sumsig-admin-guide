@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>会话页 · 双兴供应链 · 管理后台操作手册</title>
+  <meta name="description" content="小程序员工会话页：文本与图片、订单卡片、购物单、接手、建群、发送订单、转移对接、匹配工长。">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff">
+  <script>
+    (function () {
+      try {
+        var key = 'sumsig-doc-theme';
+        var saved = localStorage.getItem(key);
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+      } catch (error) { /* 浏览器禁用本地存储时按浅色显示 */ }
+    })();
+  </script>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="page-mini-chat">
+  <a class="skip-link" href="#content">跳到正文</a>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="手册目录">
+      <a class="brand" href="index.html" aria-label="返回手册首页">
+        <img class="brand-logo" src="assets/logo.png" alt="" width="42" height="42">
+        <span class="brand-text"><strong>SUMSIG</strong><small>管理后台操作手册</small></span>
+      </a>
+      <nav class="sidebar-nav" aria-label="手册目录"><section class="nav-group">
+        <div class="nav-group-title">开始使用</div>
+        <nav class="nav-links" aria-label="开始使用"><a class="nav-link" href="index.html">首页</a>
+<a class="nav-link" href="start.html">快速开始</a>
+<a class="nav-link" href="login.html">登录与账号</a>
+<a class="nav-link" href="interface.html">界面说明</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">日常操作</div>
+        <nav class="nav-links" aria-label="日常操作"><a class="nav-link" href="howto-products.html">上架新商品</a>
+<a class="nav-link" href="howto-orders.html">处理订单</a>
+<a class="nav-link" href="howto-payout.html">给工长结算返利</a>
+<a class="nav-link" href="howto-partners.html">管理合作商</a>
+<a class="nav-link" href="howto-staff.html">员工与权限</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">主站模块</div>
+        <nav class="nav-links" aria-label="主站模块"><a class="nav-link" href="overview.html">数据概览</a>
+<a class="nav-link" href="partners.html">合作管理</a>
+<a class="nav-link" href="workers.html">工长管理</a>
+<a class="nav-link" href="users.html">用户管理</a>
+<a class="nav-link" href="groups.html">群聊管理</a>
+<a class="nav-link" href="goods.html">商品管理</a>
+<a class="nav-link" href="orders.html">订单管理</a>
+<a class="nav-link" href="oplogs.html">操作日志</a>
+<a class="nav-link" href="settings.html">内容与设置</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">其他站点</div>
+        <nav class="nav-links" aria-label="其他站点"><a class="nav-link" href="keeper.html">识货之君</a>
+<a class="nav-link" href="partner.html">商家站</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">其他</div>
+        <nav class="nav-links" aria-label="其他"><a class="nav-link" href="faq.html">常见问题</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">小程序 · 员工端</div>
+        <nav class="nav-links" aria-label="小程序 · 员工端"><a class="nav-link" href="mini-overview.html">员工端总览</a>
+<a class="nav-link" href="mini-workbench.html">工作台</a>
+<a class="nav-link" href="mini-orders.html">订单管理</a>
+<a class="nav-link" href="mini-order-detail.html">订单详情</a>
+<a class="nav-link" href="mini-messages.html">消息</a>
+<a class="nav-link is-active" href="mini-chat.html" aria-current="page">会话页</a>
+<a class="nav-link" href="mini-groups.html">建群与群设置</a>
+<a class="nav-link" href="mini-review.html">申请审核</a>
+<a class="nav-link" href="mini-works.html">双兴风采</a>
+<a class="nav-link" href="mini-worksheet.html">施工单</a></nav>
+      </section></nav>
+      <div class="sidebar-foot">
+        <span class="doc-version">更新于 2026 年 12 月</span>
+        <a class="sidebar-repo" href="https://github.com/QfangY/sumsig-admin-guide" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+      </div>
+    </aside>
+    <div class="view">
+      <header class="topbar">
+        <button class="menu-button" id="menu-button" type="button" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="breadcrumb" aria-label="当前位置"><a href="index.html">首页</a><span class="crumb-sep">/</span><span>小程序 · 员工端</span><span class="crumb-sep">/</span><span class="crumb-current">会话页</span></nav>
+      <div class="topbar-actions">
+        <span class="demo-badge" title="页面中所有姓名、电话、金额等均为虚构演示数据">演示数据</span>
+        <button class="search-button" id="search-open" type="button" aria-label="搜索文档">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+          <span>搜索文档</span><kbd>Ctrl K</kbd>
+        </button>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换到深色主题" title="切换到深色主题">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 7 7 0 1 0 20 15.5z"></path></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>
+        </button>
+      </div>
+      </header>
+      <div class="page-wrap">
+        <main id="content" class="content">
+          <header class="doc-head">
+            <p class="eyebrow">小程序 · 员工端</p>
+            <h1>会话页</h1>
+            <p class="lead">会话页支持文字、图片、订单卡片，以及接手、建群、发送订单、转移对接和购物单处理。群聊会多一点：没有购物单和业主主页，顶部进入群设置。</p>
+          </header>
+          
+  <div class="phone-grid"><figure class="phone-figure">
+      <a class="phone-link" href="assets/images/mini-chat.webp" data-zoom data-caption="示意图｜业主会话与购物单">
+        <img src="assets/images/mini-chat.webp" alt="示意图｜业主会话与购物单" loading="lazy" width="780" height="1688">
+      </a>
+      <figcaption>示意图｜业主会话与购物单</figcaption>
+    </figure><figure class="phone-figure">
+      <a class="phone-link" href="assets/images/mini-chat-panel.webp" data-zoom data-caption="示意图｜「＋」功能面板与匹配工长">
+        <img src="assets/images/mini-chat-panel.webp" alt="示意图｜「＋」功能面板与匹配工长" loading="lazy" width="780" height="1688">
+      </a>
+      <figcaption>示意图｜「＋」功能面板与匹配工长</figcaption>
+    </figure></div>
+  <h2 id="header">顶部与消息区</h2>
+  <ul>
+    <li><strong>业主会话：</strong>顶部固定显示头像、昵称、专属序列号；点头像进入业主主页。</li>
+    <li><strong>群聊：</strong>顶部显示群头像、群名和「群聊 · N 人」；点顶部进入群设置。</li>
+    <li><strong>消息类型：</strong>文字、图片、订单卡片。订单卡片显示订单号、商品和总价，点卡片进入订单详情。</li>
+    <li><strong>更早消息：</strong>列表顶部点【查看更早的消息】继续往前翻。</li>
+  </ul>
+  <h2 id="composer">输入区与「＋」面板</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>选项</th><th>出现条件</th><th>作用</th></tr></thead>
+    <tbody><tr><td>输入框 + 发送</td><td>始终</td><td>输入文字（最多 500 字）后右侧出现绿色【发送】，点它发送</td></tr><tr><td>图片</td><td>点「＋」</td><td>选择并发送一张图片</td></tr><tr><td>建群</td><td>点「＋」（员工）</td><td>进入建群页，勾人后建立群聊</td></tr><tr><td>发送订单</td><td>点「＋」</td><td>进入「选择订单」：员工固定显示「业主订单」；勾一张单后点【发送】，把订单卡片发到当前会话或群聊</td></tr><tr><td>转移对接</td><td>点「＋」；业主会话</td><td>把这位业主转给另一位员工；转移后业主端的对接人随之变化</td></tr></tbody>
+  </table></div>
+  <h2 id="claim">接手与回复</h2>
+  <ul>
+    <li>如果这个业主已经由其他员工负责，输入框上方会出现「该业主已由 XXX 负责」和【接手】。</li>
+    <li>必须点【接手】后才能回复；接手成功后提示「已接手该业主」，横条消失。</li>
+    <li>没有其他人负责时，直接回复会自动认领；不必先点接手。</li>
+  </ul>
+  <h2 id="cart">会话购物单</h2>
+  <p>当业主的填表清单没有匹配到商品时，会话里会出现一张「购物单」卡片，状态为待确认。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>按钮 / 元素</th><th>作用</th></tr></thead>
+    <tbody><tr><td>− / ＋ 或数量</td><td>修改待确认购物单的商品数量</td></tr><tr><td>保存清单</td><td>选择保存图片 / 表格，导出这份购物单</td></tr><tr><td>添加</td><td>打开商品搜索窗，把商品补进购物单</td></tr><tr><td>取消</td><td>取消这份购物单（需确认）</td></tr><tr><td>处理</td><td>员工提交购物单，状态从「待确认」变为「处理中」；之后数量与添加 / 取消按钮不再显示</td></tr></tbody>
+  </table></div>
+  <h2 id="match">匹配工长与建群</h2>
+  <ul>
+    <li>员工与业主的会话中，如果业主发过订单，会话里会出现「匹配工长」卡片（按订单收货地址匹配）。</li>
+    <li>每位工长一行，显示头像、昵称与手机号；点【建群】会把<strong>业主 + 所选工长 + 全部员工</strong>拉进一个群，并自动把该订单卡片发进群里。</li>
+    <li>头像上的「归属」标记表示这位工长已绑定该业主。</li>
+    <li>群聊会话没有购物单，也没有匹配工长卡片；群顶部点进去是群设置。</li>
+  </ul>
+  <div class="callout is-note"><div class="callout-title">内容安全</div><p>发送的文本与昵称会先过内容安全检测；命中违规时内容会被替换为「[违规内容已屏蔽]」并记录。不要通过会话发送账号密码、身份证等敏感信息。</p></div>
+  
+          <nav class="pager" aria-label="上下页"><a class="pager-card pager-prev" href="mini-messages.html">
+        <small>← 上一页</small>
+        <strong>消息</strong>
+      </a><a class="pager-card pager-next" href="mini-groups.html">
+        <small>下一页 →</small>
+        <strong>建群与群设置</strong>
+      </a></nav>
+        </main>
+        <aside class="toc" id="toc" aria-label="本页目录"></aside>
+      </div>
+      <footer class="site-footer">
+        <span>双兴供应链 · 管理后台操作手册 · 双兴供应链（SUMSIG）</span>
+        <span>截图使用虚构演示数据 · 更新于 2026 年 12 月</span>
+        <a href="https://github.com/QfangY/sumsig-admin-guide" target="_blank" rel="noopener">GitHub</a>
+      </footer>
+    </div>
+  </div>
+  <div class="nav-backdrop" id="nav-backdrop" hidden></div>
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="查看大图">
+    <button class="lightbox-close" type="button" aria-label="关闭大图">×</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+  <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="搜索文档">
+    <div class="search-panel">
+      <div class="search-head">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+        <input id="search-input" type="search" placeholder="搜索功能、操作或页面名称…" autocomplete="off" aria-label="搜索关键词">
+        <button class="search-close" id="search-close" type="button" aria-label="关闭搜索">Esc</button>
+      </div>
+      <div class="search-results" id="search-results" aria-live="polite"></div>
+      <p class="search-hint">例如：上架商品、工长返利、结算、合作商、识货之君</p>
+    </div>
+  </div>
+  <button class="to-top" id="to-top" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

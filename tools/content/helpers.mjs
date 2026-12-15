@@ -28,3 +28,13 @@ export const table = (headers, rows) => `<div class="table-wrap"><table>
 
 export const cards = items => `<div class="cards">${items.map(([title, text, href]) =>
   `<a class="card" href="${href}"><strong>${title}</strong><p>${text}</p></a>`).join('')}</div>`;
+
+// 小程序员工端示意图：竖版手机截图，按网格排布；单张时居中。
+export const phoneRow = (items, single = false) =>
+  `<div class="phone-grid${single ? ' is-single' : ''}">${items.map(([name, caption]) =>
+    `<figure class="phone-figure">
+      <a class="phone-link" href="assets/images/${name}.webp" data-zoom data-caption="${caption}">
+        <img src="assets/images/${name}.webp" alt="${caption}" loading="lazy" width="780" height="1688">
+      </a>
+      <figcaption>${caption}</figcaption>
+    </figure>`).join('')}</div>`;
