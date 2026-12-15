@@ -69,7 +69,7 @@ const index = {
       <a class="quick-link" href="howto-partners.html"><b>管理合作商</b>开账号、维护密码与合作商数据</a>
       <a class="quick-link" href="howto-staff.html"><b>员工与权限</b>添加员工、审核员与后台账号的区别</a>
       <a class="quick-link" href="faq.html"><b>遇到问题</b>常见报错、数据不更新、结算失败</a>
-      <a class="quick-link" href="mini-overview.html"><b>小程序员工端</b>首页、工作台、订单、消息、会话与施工单</a>
+      <a class="quick-link" href="mini-overview.html"><b>小程序员工端</b>通用功能、工作台、订单、消息、会话与施工单</a>
     </div>
   </section>
 

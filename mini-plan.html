@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>填表与方案 · 双兴供应链 · 管理后台操作手册</title>
+  <meta name="description" content="小程序填表出方案：问题选项、普通问题表单的每一道题、双兴ai 对话、结果区的需求分析 / 施工方案 / 材料清单 / 估算，以及保存清单、提交订单、重新填写。">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff">
+  <script>
+    (function () {
+      try {
+        var key = 'sumsig-doc-theme';
+        var saved = localStorage.getItem(key);
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+      } catch (error) { /* 浏览器禁用本地存储时按浅色显示 */ }
+    })();
+  </script>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="page-mini-plan">
+  <a class="skip-link" href="#content">跳到正文</a>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="手册目录">
+      <a class="brand" href="index.html" aria-label="返回手册首页">
+        <img class="brand-logo" src="assets/logo.png" alt="" width="42" height="42">
+        <span class="brand-text"><strong>SUMSIG</strong><small>管理后台操作手册</small></span>
+      </a>
+      <nav class="sidebar-nav" aria-label="手册目录"><section class="nav-group">
+        <div class="nav-group-title">开始使用</div>
+        <nav class="nav-links" aria-label="开始使用"><a class="nav-link" href="index.html">首页</a>
+<a class="nav-link" href="start.html">快速开始</a>
+<a class="nav-link" href="login.html">登录与账号</a>
+<a class="nav-link" href="interface.html">界面说明</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">日常操作</div>
+        <nav class="nav-links" aria-label="日常操作"><a class="nav-link" href="howto-products.html">上架新商品</a>
+<a class="nav-link" href="howto-orders.html">处理订单</a>
+<a class="nav-link" href="howto-payout.html">给工长结算返利</a>
+<a class="nav-link" href="howto-partners.html">管理合作商</a>
+<a class="nav-link" href="howto-staff.html">员工与权限</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">主站模块</div>
+        <nav class="nav-links" aria-label="主站模块"><a class="nav-link" href="overview.html">数据概览</a>
+<a class="nav-link" href="partners.html">合作管理</a>
+<a class="nav-link" href="workers.html">工长管理</a>
+<a class="nav-link" href="users.html">用户管理</a>
+<a class="nav-link" href="groups.html">群聊管理</a>
+<a class="nav-link" href="goods.html">商品管理</a>
+<a class="nav-link" href="orders.html">订单管理</a>
+<a class="nav-link" href="oplogs.html">操作日志</a>
+<a class="nav-link" href="settings.html">内容与设置</a>
+<a class="nav-link" href="planning.html">方案制定</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">其他站点</div>
+        <nav class="nav-links" aria-label="其他站点"><a class="nav-link" href="keeper.html">识货之君</a>
+<a class="nav-link" href="partner.html">商家站</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">其他</div>
+        <nav class="nav-links" aria-label="其他"><a class="nav-link" href="faq.html">常见问题</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">小程序 · 员工端</div>
+        <nav class="nav-links" aria-label="小程序 · 员工端"><a class="nav-link" href="mini-overview.html">员工端总览</a>
+<a class="nav-link" href="mini-profile.html">个人资料与收货地址</a>
+<a class="nav-link is-active" href="mini-plan.html" aria-current="page">填表与方案</a>
+<a class="nav-link" href="mini-general.html">选购与我的订单</a>
+<a class="nav-link" href="mini-workbench.html">工作台</a>
+<a class="nav-link" href="mini-orders.html">订单管理</a>
+<a class="nav-link" href="mini-order-detail.html">订单详情</a>
+<a class="nav-link" href="mini-messages.html">消息</a>
+<a class="nav-link" href="mini-chat.html">会话页</a>
+<a class="nav-link" href="mini-groups.html">建群与群设置</a>
+<a class="nav-link" href="mini-review.html">申请审核</a>
+<a class="nav-link" href="mini-works.html">双兴风采</a>
+<a class="nav-link" href="mini-worksheet.html">施工单</a></nav>
+      </section></nav>
+      <div class="sidebar-foot">
+        <span class="doc-version">更新于 2026 年 12 月</span>
+        <a class="sidebar-repo" href="https://github.com/QfangY/sumsig-admin-guide" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+      </div>
+    </aside>
+    <div class="view">
+      <header class="topbar">
+        <button class="menu-button" id="menu-button" type="button" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="breadcrumb" aria-label="当前位置"><a href="index.html">首页</a><span class="crumb-sep">/</span><span>小程序 · 员工端</span><span class="crumb-sep">/</span><span class="crumb-current">填表与方案</span></nav>
+      <div class="topbar-actions">
+        <span class="demo-badge" title="页面中所有姓名、电话、金额等均为虚构演示数据">演示数据</span>
+        <button class="search-button" id="search-open" type="button" aria-label="搜索文档">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+          <span>搜索文档</span><kbd>Ctrl K</kbd>
+        </button>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换到深色主题" title="切换到深色主题">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 7 7 0 1 0 20 15.5z"></path></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>
+        </button>
+      </div>
+      </header>
+      <div class="page-wrap">
+        <main id="content" class="content">
+          <header class="doc-head">
+            <p class="eyebrow">小程序 · 通用功能</p>
+            <h1>填表与方案</h1>
+            <p class="lead">首页「立即填表」进入填写需求页。第一题选项来自后台「方案制定 → 问题选项」；选普通问题后填完问卷题目，选「双兴ai」则在本页下方逐题问答，最后都会生成材料清单。</p>
+          </header>
+          
+  <h2 id="entry">入口与两种填写方式</h2>
+  <p>首页通栏活动卡「立即填表」整卡可点；进入后页面标题为「填写需求」。第一题「遇到什么问题」有两个分支：</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>分支</th><th>怎么选</th><th>会发生什么</th></tr></thead>
+    <tbody><tr><td>普通问题</td><td>选一个后台配置的普通问题（如墙面翻新、水电改造）</td><td>下面展开问卷题目，填完点【提交】，系统匹配材料清单</td></tr><tr><td>双兴ai</td><td>选固定的「双兴ai」</td><td>在当前页面下方展开对话窗口，逐题输入回答，最后同样生成清单</td></tr></tbody>
+  </table></div>
+  <p>进入页面时默认选中第一个普通问题；切到「双兴ai」只是展开对话窗口，上面的问题选项仍在，可点【返回重选】回到表单。</p>
+  <div class="callout is-note"><div class="callout-title">题目可以改，选项来自后台</div><p>第一题有哪些选项、费用怎么估算，由主站「方案制定」维护；其余题目来自方案制定的问卷题目。管理员改题、加题后，下次填写会按新题面显示。<a href="planning.html">查看主站「方案制定」</a></p></div>
+
+  <h2 id="form">普通问题：每一道题怎么填</h2>
+  <div class="phone-grid is-single"><figure class="phone-figure">
+      <a class="phone-link" href="assets/images/mini-plan-form.webp" data-zoom data-caption="示意图｜填写需求（普通问题分支）">
+        <img src="assets/images/mini-plan-form.webp" alt="示意图｜填写需求（普通问题分支）" loading="lazy" width="780" height="1688">
+      </a>
+      <figcaption>示意图｜填写需求（普通问题分支）</figcaption>
+    </figure></div>
+  <h3>第一题「遇到什么问题」</h3>
+  <ul>
+    <li>选项来自后台「问题选项」：每个选项显示图标 + 问题文字，最多 4 个（含固定项「双兴ai」）。</li>
+    <li>选中的选项会成为第 1 题答案，也会作为一条需求文字交给匹配系统。</li>
+    <li>后台把问题选项全部关闭时，页面只显示「后台暂未配置问题选项，请稍后再试。」，不能提交。</li>
+  </ul>
+  <h3>后续题目</h3>
+  <p>后续题目完全按后台问卷当前内容显示，顺序与「方案制定」表头一致。系统默认题面如下（实际以后台为准）：</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>题目</th><th>控件</th><th>填写规则</th></tr></thead>
+    <tbody><tr><td>出现问题的位置</td><td>多选：卧室 / 厨房 / 大厅 / 厕所 / 内墙 / 外墙 / 其他</td><td>题目标题旁会显示「可多选」；可点多个，需至少选一个</td></tr><tr><td>总共需要处理面积</td><td>数字输入框</td><td>标签带「面积」会用数字键盘；必须填写</td></tr><tr><td>预算</td><td>数字输入框</td><td>标签带「预算」会用数字键盘；必须填写</td></tr><tr><td>所在位置</td><td>文本框 + 定位</td><td>可直接输入，也可点【定位】用微信地图选点；选点后会填入「地址 + 地点名」，仍可自己补充门牌</td></tr><tr><td>后台新增的输入题</td><td>文本 / 数字输入框</td><td>所有显示出来的题目都必填；标签含面积、平方、平米、预算、费用、金额、多少时用数字键盘</td></tr></tbody>
+  </table></div>
+  <ul>
+    <li>已有选择题会显示可点选项；多选题可多选，单选题选一个。若选择题的选项为空，会退回文本输入，避免无法提交。</li>
+    <li>文本框占位提示为「请填写 + 题目名称」；没填会提示具体哪一题没填。</li>
+    <li>题目不是固定四道：后台改名、删题、加题后，这里会跟着变；新加题默认是输入题。</li>
+  </ul>
+  <h3>提交</h3>
+  <ul>
+    <li>点页面底部黑色【提交】。未选第一题会提示「请先选择「遇到什么问题」」；有题没填会提示「请填写「题目名」」。</li>
+    <li>提交后页面显示「系统匹配资料库中...」，按钮置灰防止重复提交；匹配过程不会扣除任何费用。</li>
+  </ul>
+
+  <h2 id="ai">双兴ai：在本页对话式填写</h2>
+  <div class="phone-grid is-single"><figure class="phone-figure">
+      <a class="phone-link" href="assets/images/mini-plan-ai.webp" data-zoom data-caption="示意图｜选择「双兴ai」后的对话窗口">
+        <img src="assets/images/mini-plan-ai.webp" alt="示意图｜选择「双兴ai」后的对话窗口" loading="lazy" width="780" height="1688">
+      </a>
+      <figcaption>示意图｜选择「双兴ai」后的对话窗口</figcaption>
+    </figure></div>
+  <ul>
+    <li>点「双兴ai」后，问题选项中的它变成选中状态，并在当前页下方展开对话窗口；不跳转独立聊天页。</li>
+    <li>对话窗口顶部显示 AI 头像和「双兴ai」，右侧【返回重选】回到表单默认的第一个普通问题。</li>
+    <li>AI 先发问候：「说说你的需求，我来帮你配一份材料清单～可以自购商品，也可以联系客服对接施工~」。</li>
+    <li>AI 按顺序逐题提问，每题带编号和示例：第 1 题是「出现什么问题」，后面是后台问卷的题目（默认是出现问题的位置、总共需要处理面积、预算、所在位置）。</li>
+    <li>对话模式下所有题目都用文本回答：多选题不会出现选项按钮，需要自己输入位置（例如「厕所」），输入框是「输入你的回答…」，有内容时右侧【发送】可用。</li>
+    <li>每发送一条就出现下一题；全部答完后自动提交并开始匹配。匹配失败时显示错误文字和【重试】，可直接重试，不用重答。</li>
+    <li>AI 没有配置或调用失败时，系统会自动退回兜底分析与匹配，仍然尽力生成结果。</li>
+  </ul>
+
+  <h2 id="result">生成结果：每一块看什么</h2>
+  <div class="phone-grid is-single"><figure class="phone-figure">
+      <a class="phone-link" href="assets/images/mini-plan-result.webp" data-zoom data-caption="示意图｜生成的需求分析、施工方案与材料清单">
+        <img src="assets/images/mini-plan-result.webp" alt="示意图｜生成的需求分析、施工方案与材料清单" loading="lazy" width="780" height="1688">
+      </a>
+      <figcaption>示意图｜生成的需求分析、施工方案与材料清单</figcaption>
+    </figure></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>区块</th><th>内容</th></tr></thead>
+    <tbody><tr><td>需求分析</td><td>系统从回答中提取出的问题、位置、面积、预算、地区，有值才显示</td></tr><tr><td>施工方案</td><td>方案标题、按序号排列的施工步骤（最多取前 10 步）和补充说明</td></tr><tr><td>超预算提示</td><td>匹配结果认为预算不足时出现，提醒调整材料或预算</td></tr><tr><td>匹配到的材料清单</td><td>标题右侧显示共 N 项；每项有封面、名称、规格、单价、数量、推荐理由</td></tr><tr><td>无匹配商品时</td><td>显示「暂时没有匹配到商品，提交订单后由客服帮你补充。」，不会强行生成订单</td></tr><tr><td>合计</td><td>清单内每项「单价 × 数量」相加，以 ¥ 金额显示</td></tr><tr><td>费用估算</td><td>后台「费用估算配置」按面积区间算出的估算文字，附带「大数据统计估算价格」提示</td></tr><tr><td>底部操作</td><td>【保存清单】【提交订单】，下方是提交说明和【重新填写】</td></tr></tbody>
+  </table></div>
+
+  <h2 id="actions">结果区按钮逐项说明</h2>
+  <h3>保存清单</h3>
+  <ul>
+    <li>点【保存清单】先选择保存图片或保存表格。</li>
+    <li><strong>保存图片：</strong>生成带「双兴供应链」标题的清单图片，可在相册保存或转发。</li>
+    <li><strong>保存表格：</strong>生成真正的 .xlsx，手机可以在线预览，也可直接转发到电脑版微信保存。</li>
+    <li>保存清单不改变方案、清单和订单。</li>
+  </ul>
+  <h3>提交订单</h3>
+  <ol class="steps"><li>如果有匹配到的材料，点【提交订单】：系统按默认收货信息成单；没有选过默认时用第一条地址。</li><li>一条收货信息都没有时，会跳到「收货信息」新增页；填完保存后自动返回，再次提交即可。</li><li>订单生成后会打开官方客服会话，并把本次清单以订单卡片发进去；本次填写的需求内容也会作为一条文字发给客服。</li><li>订单进入「我的订单 → 待付款」；提交订单不等于付款，买家的支付按钮要等员工确认收款后才能真正付出。</li><li>清单为空时不会生成订单，而是把空购物单和诉求原文发给官方客服，让客服补充材料。</li></ol>
+  <h3>重新填写</h3>
+  <p>清空这次的问题选择、答案和生成结果，回到表单默认状态（默认选中第一个普通问题），可以重新填一份。</p>
+  <div class="callout is-warn"><div class="callout-title">提交按钮不是付款按钮</div><p>填表的「提交」只生成方案；「提交订单」生成待付款订单；真正付款要在「我的订单」里点【支付订单】。付款前需要员工在小程序订单里点【确认收款】。</p></div>
+
+  <h2 id="admin">和后台的对应关系</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>后台「方案制定」里的内容</th><th>直接影响这里什么</th></tr></thead>
+    <tbody><tr><td>问题选项</td><td>第一题「遇到什么问题」的图标、文字、显示/隐藏，以及固定项「双兴ai」</td></tr><tr><td>费用估算配置</td><td>结果区最下方的估算文字</td></tr><tr><td>问卷题目（表头）</td><td>普通问题分支和 AI 分支逐题问的内容、顺序与必填</td></tr><tr><td>诉求记录表</td><td>每次生成清单后写入答案与材料；类似需求的再次填写会复用历史清单</td></tr></tbody>
+  </table></div>
+  <p>后台维护方法、清单编辑与【定型】的作用见 <a href="planning.html">方案制定</a>。</p>
+  
+          <nav class="pager" aria-label="上下页"><a class="pager-card pager-prev" href="mini-profile.html">
+        <small>← 上一页</small>
+        <strong>个人资料与收货地址</strong>
+      </a><a class="pager-card pager-next" href="mini-general.html">
+        <small>下一页 →</small>
+        <strong>选购与我的订单</strong>
+      </a></nav>
+        </main>
+        <aside class="toc" id="toc" aria-label="本页目录"></aside>
+      </div>
+      <footer class="site-footer">
+        <span>双兴供应链 · 管理后台操作手册 · 双兴供应链（SUMSIG）</span>
+        <span>截图使用虚构演示数据 · 更新于 2026 年 12 月</span>
+        <a href="https://github.com/QfangY/sumsig-admin-guide" target="_blank" rel="noopener">GitHub</a>
+      </footer>
+    </div>
+  </div>
+  <div class="nav-backdrop" id="nav-backdrop" hidden></div>
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="查看大图">
+    <button class="lightbox-close" type="button" aria-label="关闭大图">×</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+  <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="搜索文档">
+    <div class="search-panel">
+      <div class="search-head">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+        <input id="search-input" type="search" placeholder="搜索功能、操作或页面名称…" autocomplete="off" aria-label="搜索关键词">
+        <button class="search-close" id="search-close" type="button" aria-label="关闭搜索">Esc</button>
+      </div>
+      <div class="search-results" id="search-results" aria-live="polite"></div>
+      <p class="search-hint">例如：上架商品、工长返利、结算、合作商、识货之君</p>
+    </div>
+  </div>
+  <button class="to-top" id="to-top" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

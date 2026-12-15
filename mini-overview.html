@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>员工端总览 · 双兴供应链 · 管理后台操作手册</title>
-  <meta name="description" content="小程序员工端总览：身份、首页、个人资料、通用功能与界面入口。">
+  <meta name="description" content="小程序员工端总览：为什么用员工身份覆盖业主与工长、身份、首页、通用功能入口与界面地图。">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ffffff">
   <script>
@@ -53,7 +53,8 @@
 <a class="nav-link" href="goods.html">商品管理</a>
 <a class="nav-link" href="orders.html">订单管理</a>
 <a class="nav-link" href="oplogs.html">操作日志</a>
-<a class="nav-link" href="settings.html">内容与设置</a></nav>
+<a class="nav-link" href="settings.html">内容与设置</a>
+<a class="nav-link" href="planning.html">方案制定</a></nav>
       </section>
 <section class="nav-group">
         <div class="nav-group-title">其他站点</div>
@@ -67,6 +68,9 @@
 <section class="nav-group">
         <div class="nav-group-title">小程序 · 员工端</div>
         <nav class="nav-links" aria-label="小程序 · 员工端"><a class="nav-link is-active" href="mini-overview.html" aria-current="page">员工端总览</a>
+<a class="nav-link" href="mini-profile.html">个人资料与收货地址</a>
+<a class="nav-link" href="mini-plan.html">填表与方案</a>
+<a class="nav-link" href="mini-general.html">选购与我的订单</a>
 <a class="nav-link" href="mini-workbench.html">工作台</a>
 <a class="nav-link" href="mini-orders.html">订单管理</a>
 <a class="nav-link" href="mini-order-detail.html">订单详情</a>
@@ -105,7 +109,7 @@
           <header class="doc-head">
             <p class="eyebrow">小程序 · 员工端</p>
             <h1>员工端总览</h1>
-            <p class="lead">员工用同一个微信小程序工作。身份识别后，底部标签和首页入口会变为员工视图：订单进入全量管理，消息进入业主会话。这里先把员工端的地图讲清楚。</p>
+            <p class="lead">员工用同一个微信小程序工作：他同时保留业主的全部通用功能，并具备工长的工作台与施工单编辑能力，另外还有员工专属的订单、消息、认领、建群和审核功能。所以本手册只讲员工端，业主端和工长端不再另写。</p>
           </header>
           
   <h2 id="identity">员工身份与入口</h2>
@@ -114,7 +118,15 @@
     <thead><tr><th>底部标签</th><th>员工看到的内容</th></tr></thead>
     <tbody><tr><td>首页</td><td>与业主相同的首页；四宫格里的「客服」显示为「消息」</td></tr><tr><td>选购</td><td>与业主相同的选购、搜索、商品详情、购物车和结算</td></tr><tr><td>订单</td><td>进入「订单管理」：全量订单、搜索、发货与确认完成</td></tr><tr><td>消息</td><td>业主会话列表、群聊、工长接单申请（需审核员权限）</td></tr></tbody>
   </table></div>
-  <div class="callout is-note"><div class="callout-title">员工同样保留业主功能</div><p>首页四宫格的「订单」进入的是员工本人的「我的订单」，选购、收货地址、我的资料等也与业主一致。下面重点说明员工身份带来的界面和选项。</p></div>
+  <div class="callout is-note"><div class="callout-title">员工同样保留业主功能</div><p>首页四宫格的「订单」进入的是员工本人的「我的订单」，选购、收货地址、我的资料、填表与方案等也与业主一致。员工账号另外自动具备工长身份；下面先讲三种身份都会用到的通用功能，再讲员工专属界面。</p></div>
+
+  <h2 id="why">为什么只写员工端</h2>
+  <p>员工账号在系统里同时具备三套能力：<strong>业主的通用功能</strong>、<strong>工长的返利与工作台能力</strong>、<strong>员工的业务管理能力</strong>。因此只要把员工账号的操作讲全，业主端和工长端的选项就都已经包含在内，不需要再重复写两套手册。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>身份 / 能力</th><th>界面与操作选项</th><th>在本手册哪里看</th></tr></thead>
+    <tbody><tr><td>业主（通用功能）</td><td>首页、选购、搜索、商品详情、购物车与提交订单、我的订单、付款、确认收货、退款、评价、代付、收货地址、我的资料、填表与方案、双兴风采、关于我们、工长申请</td><td><a href="mini-profile.html">个人资料与收货地址</a>、<a href="mini-plan.html">填表与方案</a>、<a href="mini-general.html">选购与我的订单</a>、<a href="mini-works.html">双兴风采</a></td></tr><tr><td>工长</td><td>工作台（业主订单、代理、收益）、收款设置、打款记录、免确认收款、邀请与商品奖金开关、工长订单、施工单编辑、工长对接评分</td><td><a href="mini-workbench.html">工作台</a>、<a href="mini-worksheet.html">施工单</a>、<a href="mini-messages.html">消息</a>里的业主主页</td></tr><tr><td>员工</td><td>订单管理（搜索、确认收款、发货、完成、取消）、消息、业主会话、接手、建群、群设置、工长接单申请审核、发布风采</td><td>本分组后续各页</td></tr></tbody>
+  </table></div>
+  <p>员工账号在进入系统时会被识别为工长，所以首页第二页的【工长申请】对员工显示「你已经是工长」，不需要再提交申请；普通业主的申请表单与审核规则也一并写在 <a href="mini-general.html#worker">选购与我的订单</a> 里。除此之外，业主与工长的选项都在员工端可直接使用。</p>
 
   <h2 id="home">首页各区块</h2>
   <div class="phone-grid is-single"><figure class="phone-figure">
@@ -125,7 +137,7 @@
     </figure></div>
   <div class="table-wrap"><table>
     <thead><tr><th>区块</th><th>有什么 / 点它做什么</th></tr></thead>
-    <tbody><tr><td>顶部品牌条</td><td>左侧 logo + SUMSIG 字标，中间「双兴供应链」</td></tr><tr><td>首页轮播图</td><td>展示后台「内容插入 → 首页轮播图」配置的图片，可左右滑动</td></tr><tr><td>资料卡</td><td>头像、昵称、专属序列号、所在城市与脱敏手机号；点击打开「我的资料」弹层</td></tr><tr><td>简单购物 / 师傅上门</td><td>两个入口都进入「选购」；师傅上门会以辅材 + 师傅的模式进入</td></tr><tr><td>四宫格（第一页）</td><td>订单（带本人待付款 + 待收货的红色数字角标）、消息、收货地址、关于我们</td></tr><tr><td>四宫格（第二页）</td><td>点右端箭头翻到「工长申请」；再点箭头翻回四宫格</td></tr><tr><td>填表活动卡</td><td>整张卡可点，进入填表页，按问题选项生成材料清单</td></tr><tr><td>双兴风采</td><td>展示前三条作品；点「查看全部」进入作品列表</td></tr></tbody>
+    <tbody><tr><td>顶部品牌条</td><td>左侧 logo + SUMSIG 字标，中间「双兴供应链」</td></tr><tr><td>首页轮播图</td><td>展示后台「内容插入 → 首页轮播图」配置的图片，可左右滑动</td></tr><tr><td>资料卡</td><td>头像、昵称、专属序列号、所在城市与脱敏手机号；点击打开「我的资料」弹层</td></tr><tr><td>简单购物 / 师傅上门</td><td>两个入口都进入「选购」；师傅上门会以辅材 + 师傅的模式进入</td></tr><tr><td>四宫格（第一页）</td><td>订单（带本人待付款 + 待收货的红色数字角标）、消息、收货地址、关于我们</td></tr><tr><td>四宫格（第二页）</td><td>点右端箭头翻到「工长申请」；员工已是工长，进入会显示「你已经是工长」</td></tr><tr><td>填表活动卡</td><td>整张卡可点，进入填表页，按问题选项生成材料清单</td></tr><tr><td>双兴风采</td><td>展示前三条作品；点「查看全部」进入作品列表</td></tr></tbody>
   </table></div>
   <h3 id="profile">「我的资料」弹层</h3>
   <p>点击资料卡，或在没有填写资料时点【填写资料】，会在页面底部弹出：</p>
@@ -135,7 +147,7 @@
   </table></div>
 
   <h2 id="workbench">工作台：向右滑动打开</h2>
-  <p>任意页面向右滑动，可以拉出「工作台」面板；左滑收起。员工账号同样带有工作台能力，面板里有三个标签：</p>
+  <p>任意页面向右滑动，可以拉出「工作台」面板；左滑收起。这是员工继承的工长能力，面板里有三个标签：</p>
   <ul>
     <li><strong>业主订单</strong>：与自己业主相关的订单卡片、订单金额与本单返点。</li>
     <li><strong>代理</strong>：自己直接邀请的代理名单。</li>
@@ -143,19 +155,19 @@
   </ul>
   <p>工作台的完整选项见 <a href="mini-workbench.html">工作台</a>。</p>
 
-  <h2 id="shared">员工也可以使用的业主功能</h2>
+  <h2 id="shared">通用功能从哪里看</h2>
   <div class="table-wrap"><table>
-    <thead><tr><th>页面</th><th>关键选项</th></tr></thead>
-    <tbody><tr><td>选购</td><td>简单购物 / 师傅上门；一级分类与二级分类；商品加购、数量步进、去结算</td></tr><tr><td>搜索</td><td>全部 / 销量 / 价格排序；热门搜索词；商品加购与进入详情</td></tr><tr><td>商品详情</td><td>规格与库存、数量、加入购物车、本页结算层、评价摘要</td></tr><tr><td>结算与支付</td><td>选收货地址、选配送方式（快递 / 送货上门 / 自提）、金额试算、提交订单、支付</td></tr><tr><td>收货地址</td><td>新增 / 编辑 / 删除 / 设为默认；可从微信导入地址</td></tr><tr><td>我的订单</td><td>待付款 / 待收货 / 已完成 / 评价；支付、取消、确认收货、退款、代付、删除订单（已完成）</td></tr><tr><td>关于我们 / 公告</td><td>查看后台维护的图文内容</td></tr></tbody>
+    <thead><tr><th>通用功能</th><th>包含的选项</th><th>详细页面</th></tr></thead>
+    <tbody><tr><td>个人资料与收货地址</td><td>头像、昵称、所在城市、联系手机号、一键授权；地址新增 / 编辑 / 删除 / 设为默认 / 定位</td><td><a href="mini-profile.html">个人资料与收货地址</a></td></tr><tr><td>填表与方案</td><td>第一题问题选项、问卷每一道题、双兴ai 对话、需求分析、施工方案、材料清单、费用估算、保存清单、提交订单、重新填写</td><td><a href="mini-plan.html">填表与方案</a></td></tr><tr><td>选购与我的订单</td><td>选购模式、分类与商品卡、搜索、规格与库存、购物车、提交订单、我的订单五档、付款、确认收货、退款、评价、删除订单、代付、工长申请</td><td><a href="mini-general.html">选购与我的订单</a></td></tr><tr><td>双兴风采</td><td>作品列表、详情与员工发布</td><td><a href="mini-works.html">双兴风采</a></td></tr></tbody>
   </table></div>
   <div class="callout is-warn"><div class="callout-title">管理视角和业主视角不要混淆</div><p>从底部「订单」进入的是员工管理视角，有确认收款、发货、确认完成等操作；从首页「订单」进入的是本人「我的订单」，按钮与业主一致。<strong>管理视角不会显示业主的支付、代付、联系客服按钮。</strong></p></div>
   
           <nav class="pager" aria-label="上下页"><a class="pager-card pager-prev" href="faq.html">
         <small>← 上一页</small>
         <strong>常见问题</strong>
-      </a><a class="pager-card pager-next" href="mini-workbench.html">
+      </a><a class="pager-card pager-next" href="mini-profile.html">
         <small>下一页 →</small>
-        <strong>工作台</strong>
+        <strong>个人资料与收货地址</strong>
       </a></nav>
         </main>
         <aside class="toc" id="toc" aria-label="本页目录"></aside>
