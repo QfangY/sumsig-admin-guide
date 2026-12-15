@@ -3,11 +3,18 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 import { site, nav, pages } from './content.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const bySlug = new Map(pages.map(page => [page.slug, page]));
+const assetVersion = async name => createHash('sha256')
+  .update(await fs.readFile(path.join(ROOT, 'assets', name)))
+  .digest('hex')
+  .slice(0, 8);
+const styleVersion = await assetVersion('style.css');
+const appVersion = await assetVersion('app.js');
 
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, ch => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -102,7 +109,7 @@ function renderPage(page) {
     })();
   </script>
   <link rel="icon" href="assets/logo.png">
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/style.css?v=${styleVersion}">
 </head>
 <body class="page-${page.slug}">
   <a class="skip-link" href="#content">跳到正文</a>
@@ -153,7 +160,7 @@ function renderPage(page) {
     </div>
   </div>
   <button class="to-top" id="to-top" type="button" aria-label="回到顶部">↑</button>
-  <script src="assets/app.js" defer></script>
+  <script src="assets/app.js?v=${appVersion}" defer></script>
 </body>
 </html>
 `;

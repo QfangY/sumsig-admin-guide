@@ -51,8 +51,67 @@
   }
   menuButton?.addEventListener('click', () => setNav(!sidebar.classList.contains('is-open')));
   backdrop?.addEventListener('click', () => setNav(false));
+
+  /* 侧栏滚动位置：翻页后保持在同一段目录，同时保证当前页在可视区内。 */
+  const SIDEBAR_SCROLL_KEY = 'sumsig-doc-sidebar-top';
+  const readSidebarScroll = () => {
+    try {
+      const raw = sessionStorage.getItem(SIDEBAR_SCROLL_KEY);
+      if (raw === null) return null;
+      const value = Number(raw);
+      return Number.isFinite(value) && value >= 0 ? value : null;
+    } catch (_) {
+      return null;
+    }
+  };
+  const saveSidebarScroll = () => {
+    if (!sidebar) return;
+    try {
+      sessionStorage.setItem(SIDEBAR_SCROLL_KEY, String(Math.round(sidebar.scrollTop)));
+    } catch (_) { /* 存储不可用时忽略 */ }
+  };
+  const revealActiveNav = () => {
+    if (!sidebar) return;
+    const active = sidebar.querySelector('.nav-link.is-active');
+    if (!active) return;
+    const edge = 8;
+    const sideRect = sidebar.getBoundingClientRect();
+    const activeRect = active.getBoundingClientRect();
+    if (activeRect.top < sideRect.top + edge) {
+      sidebar.scrollTop = Math.max(0, sidebar.scrollTop + activeRect.top - sideRect.top - edge);
+    } else if (activeRect.bottom > sideRect.bottom - edge) {
+      sidebar.scrollTop = Math.max(0, sidebar.scrollTop + activeRect.bottom - sideRect.bottom + edge);
+    }
+  };
+  let sidebarScrollFrame = 0;
+  if (sidebar) {
+    const savedScroll = readSidebarScroll();
+    if (savedScroll !== null) sidebar.scrollTop = savedScroll;
+    revealActiveNav();
+    saveSidebarScroll();
+    requestAnimationFrame(() => {
+      revealActiveNav();
+      saveSidebarScroll();
+    });
+    window.addEventListener('load', () => {
+      revealActiveNav();
+      saveSidebarScroll();
+    }, { once: true });
+    sidebar.addEventListener('scroll', () => {
+      if (sidebarScrollFrame) return;
+      sidebarScrollFrame = requestAnimationFrame(() => {
+        sidebarScrollFrame = 0;
+        saveSidebarScroll();
+      });
+    }, { passive: true });
+    window.addEventListener('pagehide', saveSidebarScroll);
+    window.addEventListener('beforeunload', saveSidebarScroll);
+  }
   sidebar?.addEventListener('click', event => {
-    if (event.target.closest('a')) setNav(false);
+    if (event.target.closest('a')) {
+      saveSidebarScroll();
+      setNav(false);
+    }
   });
 
   /* ---------------- 本页目录 ---------------- */
@@ -80,20 +139,66 @@
       });
       toc.append(title, list);
       let ticking = false;
+      let lastActive = null;
+      /* 比原来的 130px 更早触发；同时用视口高度做上限，避免大屏上过早跳到下一节。 */
+      const readingLine = () => Math.max(130, Math.min(240, window.innerHeight * 0.2));
+      const ensureTocVisible = link => {
+        const edge = 6;
+        const tocRect = toc.getBoundingClientRect();
+        const linkRect = link.getBoundingClientRect();
+        if (linkRect.top < tocRect.top + edge) {
+          toc.scrollTop += linkRect.top - tocRect.top - edge;
+        } else if (linkRect.bottom > tocRect.bottom - edge) {
+          toc.scrollTop += linkRect.bottom - tocRect.bottom + edge;
+        }
+      };
       const updateActive = () => {
         ticking = false;
+        if (!tocLinks.length) return;
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
         let active = null;
-        for (const item of tocLinks) {
-          if (item.heading.getBoundingClientRect().top <= 130) active = item;
-          else break;
+        if (maxScroll > 0 && scrollTop >= maxScroll - 2) {
+          /* 短内容会在底部同时露出多个标题；到页底时跟随最后一个，避免停在前面几节。 */
+          active = tocLinks[tocLinks.length - 1];
+        } else {
+          const line = readingLine();
+          for (const item of tocLinks) {
+            if (item.heading.getBoundingClientRect().top <= line) active = item;
+            else break;
+          }
+          if (!active) active = tocLinks[0];
         }
-        tocLinks.forEach(item => item.link.classList.toggle('is-active', item === active));
+        tocLinks.forEach(item => {
+          const isActive = item === active;
+          item.link.classList.toggle('is-active', isActive);
+          if (isActive) item.link.setAttribute('aria-current', 'location');
+          else item.link.removeAttribute('aria-current');
+        });
+        if (active !== lastActive) {
+          lastActive = active;
+          ensureTocVisible(active.link);
+        }
       };
-      document.addEventListener('scroll', () => {
+      const scheduleActive = () => {
         if (ticking) return;
         ticking = true;
         requestAnimationFrame(updateActive);
-      }, { passive: true });
+      };
+      document.addEventListener('scroll', scheduleActive, { passive: true });
+      window.addEventListener('resize', scheduleActive, { passive: true });
+      window.addEventListener('load', updateActive, { once: true });
+      if (typeof ResizeObserver === 'function') {
+        let resizeFrame = 0;
+        const observer = new ResizeObserver(() => {
+          if (resizeFrame) return;
+          resizeFrame = requestAnimationFrame(() => {
+            resizeFrame = 0;
+            updateActive();
+          });
+        });
+        observer.observe(content);
+      }
       updateActive();
     } else {
       toc.hidden = true;
