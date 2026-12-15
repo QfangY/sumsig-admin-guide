@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>工长管理 · 双兴供应链 · 管理后台操作手册</title>
+  <meta name="description" content="主站工长管理：工长概览、工长代理、创始人、工长业主、工长订单、业务评分、工长返利、审核管理。">
+  <meta name="theme-color" content="#fbf3df">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="page-workers">
+  <a class="skip-link" href="#content">跳到正文</a>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="手册目录">
+      <a class="brand" href="index.html" aria-label="返回手册首页">
+        <img class="brand-logo" src="assets/logo.png" alt="" width="42" height="42">
+        <span class="brand-text"><strong>SUMSIG</strong><small>管理后台操作手册</small></span>
+      </a>
+      <nav class="sidebar-nav" aria-label="手册目录"><section class="nav-group">
+        <div class="nav-group-title">开始使用</div>
+        <nav class="nav-links" aria-label="开始使用"><a class="nav-link" href="index.html">首页</a>
+<a class="nav-link" href="start.html">快速开始</a>
+<a class="nav-link" href="login.html">登录与账号</a>
+<a class="nav-link" href="interface.html">界面说明</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">日常操作</div>
+        <nav class="nav-links" aria-label="日常操作"><a class="nav-link" href="howto-products.html">上架新商品</a>
+<a class="nav-link" href="howto-orders.html">处理订单</a>
+<a class="nav-link" href="howto-payout.html">给工长结算返利</a>
+<a class="nav-link" href="howto-partners.html">管理合作商</a>
+<a class="nav-link" href="howto-staff.html">员工与权限</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">主站模块</div>
+        <nav class="nav-links" aria-label="主站模块"><a class="nav-link" href="overview.html">数据概览</a>
+<a class="nav-link" href="partners.html">合作管理</a>
+<a class="nav-link is-active" href="workers.html" aria-current="page">工长管理</a>
+<a class="nav-link" href="users.html">用户管理</a>
+<a class="nav-link" href="groups.html">群聊管理</a>
+<a class="nav-link" href="goods.html">商品管理</a>
+<a class="nav-link" href="orders.html">订单管理</a>
+<a class="nav-link" href="oplogs.html">操作日志</a>
+<a class="nav-link" href="settings.html">内容与设置</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">其他站点</div>
+        <nav class="nav-links" aria-label="其他站点"><a class="nav-link" href="keeper.html">识货之君</a>
+<a class="nav-link" href="partner.html">商家站</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">其他</div>
+        <nav class="nav-links" aria-label="其他"><a class="nav-link" href="faq.html">常见问题</a></nav>
+      </section></nav>
+      <div class="sidebar-foot">
+        <span class="doc-version">更新于 2026 年 12 月</span>
+        <a class="sidebar-repo" href="https://github.com/QfangY/sumsig-admin-guide" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+      </div>
+    </aside>
+    <div class="view">
+      <header class="topbar">
+        <button class="menu-button" id="menu-button" type="button" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="breadcrumb" aria-label="当前位置"><a href="index.html">首页</a><span class="crumb-sep">/</span><span>主站模块</span><span class="crumb-sep">/</span><span class="crumb-current">工长管理</span></nav>
+      <div class="topbar-actions">
+        <span class="demo-badge" title="页面中所有姓名、电话、金额等均为虚构演示数据">演示数据</span>
+        <button class="search-button" id="search-open" type="button" aria-label="搜索文档">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+          <span>搜索文档</span><kbd>Ctrl K</kbd>
+        </button>
+      </div>
+      </header>
+      <div class="page-wrap">
+        <main id="content" class="content">
+          <header class="doc-head">
+            <p class="eyebrow">主站模块</p>
+            <h1>工长管理</h1>
+            <p class="lead">工长管理是主站里项数最多的分组之一：概览、代理名单、业主、订单、评分、返利和审核管理都在这里。</p>
+          </header>
+          
+  <h2 id="pages">八个页面</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>页面</th><th>用来做什么</th></tr></thead>
+    <tbody><tr><td>工长概览</td><td>新增 / 已合作 / 订单 / 返利 / 一级与二级人数 / 成交，返点配置与趋势，以及全部工长列表</td></tr><tr><td>工长代理</td><td>工长名单：新增、同步代理为工长、搜索排序、行内编辑姓名手机城市、删除</td></tr><tr><td>创始人</td><td>在「工长代理」里被勾选为创始人的工长，按标记时间排序</td></tr><tr><td>工长业主</td><td>工长邀请并绑定的业主，按工长查看成交</td></tr><tr><td>工长订单</td><td>工长自购、工长业主订单、工长参与施工的订单</td></tr><tr><td>业务评分</td><td>五项评分与成交额排名，底部是综合排名表</td></tr><tr><td>工长返利</td><td>一行一位工长的返利汇总、来源明细、税收规则与结算</td></tr><tr><td>审核管理</td><td>维护可以处理工长接单申请的员工名单</td></tr></tbody>
+  </table></div>
+
+  <h2 id="overview">工长概览</h2>
+  <p>顶部七张卡片分别是新增工长、工长总数、已合作、工长订单、工长返利、工长成交、一级 / 二级人数。右侧的「返点配置」可以设置一级返点和二级贡献的默认百分比：</p>
+  <ul>
+    <li><strong>一级返点：</strong>一级工长的返利比例。</li>
+    <li><strong>二级贡献：</strong>二级工长成交时，上级分走的比例。</li>
+    <li>这两个值只用于新增或编辑商品时的预填；单个商品可以在商品表单里改成自己的值，填 0 或留空表示不参与。</li>
+  </ul>
+  <figure class="figure">
+    <div class="shot-wrap">
+      <a class="shot-link" href="assets/images/worker-overview.webp" data-zoom data-caption="工长概览页面">
+        <img src="assets/images/worker-overview.webp" alt="工长概览页面" loading="lazy" width="1440" height="900">
+      </a>
+    </div>
+    <figcaption>工长概览：指标卡、返点配置、日期范围和趋势曲线。下方是全部工长列表。</figcaption>
+  </figure>
+
+  <h2 id="team">工长代理与创始人</h2>
+  <p>「工长代理」是工长名单。新增工长需要输入对方在小程序里的 8 位专属序列号；也可以把已有代理同步为工长。列表支持搜索、排序、行内编辑姓名 / 手机 / 城市，以及删除。</p>
+  <figure class="figure">
+    <div class="shot-wrap">
+      <a class="shot-link" href="assets/images/worker-team.webp" data-zoom data-caption="工长代理页面">
+        <img src="assets/images/worker-team.webp" alt="工长代理页面" loading="lazy" width="1440" height="900">
+      </a>
+    </div>
+    <figcaption>工长代理页面：新增、同步代理、筛选排序，列表内可直接编辑与删除。</figcaption>
+  </figure>
+  <p><strong>创始人</strong>是在「工长代理」里被勾选标记出来的工长，按标记时间排列。创始人是一个身份标记，不会单独改变返点比例；所以不要把它理解成费率开关。</p>
+
+  <h2 id="owners">工长业主与工长订单</h2>
+  <p>「工长业主」列出被工长邀请并绑定关系的业主，可按工长查看他们带来的成交；「工长订单」包含工长自购、工长业主下单、以及工长参与到的订单三类。</p>
+  <figure class="figure">
+    <div class="shot-wrap">
+      <a class="shot-link" href="assets/images/worker-owners.webp" data-zoom data-caption="工长业主页面">
+        <img src="assets/images/worker-owners.webp" alt="工长业主页面" loading="lazy" width="1440" height="900">
+      </a>
+    </div>
+    <figcaption>工长业主页面：按工长查看被邀请业主及其成交情况。</figcaption>
+  </figure>
+  <figure class="figure">
+    <div class="shot-wrap">
+      <a class="shot-link" href="assets/images/worker-orders.webp" data-zoom data-caption="工长订单页面">
+        <img src="assets/images/worker-orders.webp" alt="工长订单页面" loading="lazy" width="1440" height="900">
+      </a>
+    </div>
+    <figcaption>工长订单页面：可按订单号、工长、状态、日期筛选，表格列较多，可横向滚动。</figcaption>
+  </figure>
+
+  <h2 id="ratings">业务评分</h2>
+  <p>业务评分来自小程序里员工按单填写的「对接评分」，包含响应、沟通、现场、交付、售后五项（每项 1~5 星）。页面顶部是五项平均分和成交额共六张排名卡，底部是全部工长的综合排名。</p>
+  <figure class="figure">
+    <div class="shot-wrap">
+      <a class="shot-link" href="assets/images/worker-ratings.webp" data-zoom data-caption="业务评分页面">
+        <img src="assets/images/worker-ratings.webp" alt="业务评分页面" loading="lazy" width="1440" height="900">
+      </a>
+    </div>
+    <figcaption>业务评分页面：六张排名卡和综合排名表。没有评分的工长综合分按「—」显示。</figcaption>
+  </figure>
+
+  <h2 id="commissions">工长返利</h2>
+  <p>列表一行一位工长，金额是当前筛选与「返点时间」范围内的汇总。完整操作步骤（来源明细、税收规则、结算与标记已结算）见 <a href="howto-payout.html">给工长结算返利</a>。</p>
+
+  <h2 id="reviewers">审核管理</h2>
+  <p>按专属序列号把员工加入「工长接单申请审核员」名单。只有名单里的员工，小程序「消息」里才会出现「申请」标签，能够查看并处理接单申请。</p>
+  <figure class="figure">
+    <div class="shot-wrap">
+      <a class="shot-link" href="assets/images/apply-reviewers.webp" data-zoom data-caption="审核管理页面">
+        <img src="assets/images/apply-reviewers.webp" alt="审核管理页面" loading="lazy" width="1440" height="900">
+      </a>
+    </div>
+    <figcaption>审核管理页面：按专属序列号添加或移除接单审核员。</figcaption>
+  </figure>
+  
+          <nav class="pager" aria-label="上下页"><a class="pager-card pager-prev" href="partners.html">
+        <small>← 上一页</small>
+        <strong>合作管理</strong>
+      </a><a class="pager-card pager-next" href="users.html">
+        <small>下一页 →</small>
+        <strong>用户管理</strong>
+      </a></nav>
+        </main>
+        <aside class="toc" id="toc" aria-label="本页目录"></aside>
+      </div>
+      <footer class="site-footer">
+        <span>双兴供应链 · 管理后台操作手册 · 双兴供应链（SUMSIG）</span>
+        <span>截图使用虚构演示数据 · 更新于 2026 年 12 月</span>
+        <a href="https://github.com/QfangY/sumsig-admin-guide" target="_blank" rel="noopener">GitHub</a>
+      </footer>
+    </div>
+  </div>
+  <div class="nav-backdrop" id="nav-backdrop" hidden></div>
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="查看大图">
+    <button class="lightbox-close" type="button" aria-label="关闭大图">×</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+  <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="搜索文档">
+    <div class="search-panel">
+      <div class="search-head">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+        <input id="search-input" type="search" placeholder="搜索功能、操作或页面名称…" autocomplete="off" aria-label="搜索关键词">
+        <button class="search-close" id="search-close" type="button" aria-label="关闭搜索">Esc</button>
+      </div>
+      <div class="search-results" id="search-results" aria-live="polite"></div>
+      <p class="search-hint">例如：上架商品、工长返利、结算、合作商、识货之君</p>
+    </div>
+  </div>
+  <button class="to-top" id="to-top" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

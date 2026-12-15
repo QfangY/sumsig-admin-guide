@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>订单管理 · 双兴供应链 · 管理后台操作手册</title>
+  <meta name="description" content="主站订单管理：订单概览、全部订单、状态筛选、录入与正常展示、退款口径。">
+  <meta name="theme-color" content="#fbf3df">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="page-orders">
+  <a class="skip-link" href="#content">跳到正文</a>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="手册目录">
+      <a class="brand" href="index.html" aria-label="返回手册首页">
+        <img class="brand-logo" src="assets/logo.png" alt="" width="42" height="42">
+        <span class="brand-text"><strong>SUMSIG</strong><small>管理后台操作手册</small></span>
+      </a>
+      <nav class="sidebar-nav" aria-label="手册目录"><section class="nav-group">
+        <div class="nav-group-title">开始使用</div>
+        <nav class="nav-links" aria-label="开始使用"><a class="nav-link" href="index.html">首页</a>
+<a class="nav-link" href="start.html">快速开始</a>
+<a class="nav-link" href="login.html">登录与账号</a>
+<a class="nav-link" href="interface.html">界面说明</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">日常操作</div>
+        <nav class="nav-links" aria-label="日常操作"><a class="nav-link" href="howto-products.html">上架新商品</a>
+<a class="nav-link" href="howto-orders.html">处理订单</a>
+<a class="nav-link" href="howto-payout.html">给工长结算返利</a>
+<a class="nav-link" href="howto-partners.html">管理合作商</a>
+<a class="nav-link" href="howto-staff.html">员工与权限</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">主站模块</div>
+        <nav class="nav-links" aria-label="主站模块"><a class="nav-link" href="overview.html">数据概览</a>
+<a class="nav-link" href="partners.html">合作管理</a>
+<a class="nav-link" href="workers.html">工长管理</a>
+<a class="nav-link" href="users.html">用户管理</a>
+<a class="nav-link" href="groups.html">群聊管理</a>
+<a class="nav-link" href="goods.html">商品管理</a>
+<a class="nav-link is-active" href="orders.html" aria-current="page">订单管理</a>
+<a class="nav-link" href="oplogs.html">操作日志</a>
+<a class="nav-link" href="settings.html">内容与设置</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">其他站点</div>
+        <nav class="nav-links" aria-label="其他站点"><a class="nav-link" href="keeper.html">识货之君</a>
+<a class="nav-link" href="partner.html">商家站</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">其他</div>
+        <nav class="nav-links" aria-label="其他"><a class="nav-link" href="faq.html">常见问题</a></nav>
+      </section></nav>
+      <div class="sidebar-foot">
+        <span class="doc-version">更新于 2026 年 12 月</span>
+        <a class="sidebar-repo" href="https://github.com/QfangY/sumsig-admin-guide" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+      </div>
+    </aside>
+    <div class="view">
+      <header class="topbar">
+        <button class="menu-button" id="menu-button" type="button" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="breadcrumb" aria-label="当前位置"><a href="index.html">首页</a><span class="crumb-sep">/</span><span>主站模块</span><span class="crumb-sep">/</span><span class="crumb-current">订单管理</span></nav>
+      <div class="topbar-actions">
+        <span class="demo-badge" title="页面中所有姓名、电话、金额等均为虚构演示数据">演示数据</span>
+        <button class="search-button" id="search-open" type="button" aria-label="搜索文档">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+          <span>搜索文档</span><kbd>Ctrl K</kbd>
+        </button>
+      </div>
+      </header>
+      <div class="page-wrap">
+        <main id="content" class="content">
+          <header class="doc-head">
+            <p class="eyebrow">主站模块</p>
+            <h1>订单管理</h1>
+            <p class="lead">订单管理由「订单概览」和「全部订单」组成。概览看指标和趋势，全部订单看订单明细、编辑订单、切换录入状态和导出清单。</p>
+          </header>
+          
+  <h2 id="overview">订单概览</h2>
+  <p>八项指标：成交总单量、施工总单量、退款总单量、成交总额、总成本、总退款、总返点、总利润。可以选择一条指标查看它的每日趋势，也可以按日期筛选。</p>
+  <figure class="figure">
+    <div class="shot-wrap">
+      <a class="shot-link" href="assets/images/order-overview.webp" data-zoom data-caption="订单概览页面">
+        <img src="assets/images/order-overview.webp" alt="订单概览页面" loading="lazy" width="1440" height="900">
+      </a>
+    </div>
+    <figcaption>订单概览：八项指标、单指标趋势和日期范围。</figcaption>
+  </figure>
+  <p>指标下方的变化数和趋势图受日期范围影响；统计规则与下面「全部订单」的统计规则一致。</p>
+
+  <h2 id="all">全部订单</h2>
+  <p>页面顶部是总订单、总收益、总退款、总利润、总返利五张卡片，以及「全部 / 未付款 / 已付款 / 已完成 / 退款」五个状态标签。</p>
+  <ul>
+    <li>卡片合计只统计已付款 / 有部分付款的订单；未付款订单仍会显示在列表里。</li>
+    <li>表格列很多（专属序号、收货信息、清单、施工单、收益人员、状态、操作等），请横向滚动查看右侧。</li>
+    <li>「清单」「施工单」列提供【保存图片】【保存表格】，用于导出这一单的明细。</li>
+  </ul>
+  <figure class="figure">
+    <div class="shot-wrap">
+      <a class="shot-link" href="assets/images/orders-all.webp" data-zoom data-caption="全部订单页面">
+        <img src="assets/images/orders-all.webp" alt="全部订单页面" loading="lazy" width="1440" height="900">
+      </a>
+    </div>
+    <figcaption>全部订单：状态标签、汇总卡片和订单表格。</figcaption>
+  </figure>
+  <figure class="figure">
+    <div class="shot-wrap">
+      <a class="shot-link" href="assets/images/orders-all-right.webp" data-zoom data-caption="全部订单右侧">
+        <img src="assets/images/orders-all-right.webp" alt="全部订单右侧" loading="lazy" width="1440" height="900">
+      </a><span class="pin" style="left:84.8%;top:85.8%" aria-hidden="true">1</span><span class="pin" style="left:84.8%;top:88.6%" aria-hidden="true">2</span><span class="pin" style="left:92.5%;top:48%" aria-hidden="true">3</span>
+    </div>
+    <figcaption>横向滚到右侧后，可以看到状态、录入 / 正常展示开关和【编辑】【删除】。</figcaption>
+  </figure><ul class="pin-legend"><li><b>1</b><span>「录入」开关</span></li><li><b>2</b><span>「正常展示」开关</span></li><li><b>3</b><span>【编辑】【删除】</span></li></ul>
+
+  <h2 id="entry">录入与正常展示</h2>
+  <p>两者都只出现在特定的订单上：</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>开关</th><th>什么时候出现</th><th>作用</th></tr></thead>
+    <tbody><tr><td>录入</td><td>退全款订单、0 元师傅单（未录入时）</td><td>决定订单是否参与统计、收益与返利。录入后整单锁定商品明细。</td></tr><tr><td>正常展示</td><td>0 元免支付 / 退全款订单</td><td>让订单在小程序端按全款完成单展示；只改展示，不改真实统计。</td></tr></tbody>
+  </table></div>
+  <p>如何编辑订单、打开或关闭录入、修改商品明细的完整步骤，见 <a href="howto-orders.html">处理订单</a>。</p>
+
+  <h2 id="refund">退款口径</h2>
+  <ul>
+    <li><strong>退全款：</strong>只在「全部订单」保留记录，不计入订单数、成交额、利润、返利、合作商账单等统计；退款后需要补录返点时，按订单上「录入」开关的提示处理。</li>
+    <li><strong>部分退款：</strong>按退款后的实收金额计入统计，成本与施工费按相同比例冲回。</li>
+    <li><strong>0 元免支付：</strong>列表里会标注「师傅线下单」，未录入前不参与统计。</li>
+  </ul>
+  <div class="callout is-note"><div class="callout-title">编辑订单前先看状态</div><p>收货信息任何状态都能改；邮费、施工费仅在订单允许时能改；商品明细通常只在退全款 / 0 元师傅单未录入时可改。已录入的订单如需修改，先关闭录入，改完再重新录入。</p></div>
+  
+          <nav class="pager" aria-label="上下页"><a class="pager-card pager-prev" href="goods.html">
+        <small>← 上一页</small>
+        <strong>商品管理</strong>
+      </a><a class="pager-card pager-next" href="oplogs.html">
+        <small>下一页 →</small>
+        <strong>操作日志</strong>
+      </a></nav>
+        </main>
+        <aside class="toc" id="toc" aria-label="本页目录"></aside>
+      </div>
+      <footer class="site-footer">
+        <span>双兴供应链 · 管理后台操作手册 · 双兴供应链（SUMSIG）</span>
+        <span>截图使用虚构演示数据 · 更新于 2026 年 12 月</span>
+        <a href="https://github.com/QfangY/sumsig-admin-guide" target="_blank" rel="noopener">GitHub</a>
+      </footer>
+    </div>
+  </div>
+  <div class="nav-backdrop" id="nav-backdrop" hidden></div>
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="查看大图">
+    <button class="lightbox-close" type="button" aria-label="关闭大图">×</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+  <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="搜索文档">
+    <div class="search-panel">
+      <div class="search-head">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+        <input id="search-input" type="search" placeholder="搜索功能、操作或页面名称…" autocomplete="off" aria-label="搜索关键词">
+        <button class="search-close" id="search-close" type="button" aria-label="关闭搜索">Esc</button>
+      </div>
+      <div class="search-results" id="search-results" aria-live="polite"></div>
+      <p class="search-hint">例如：上架商品、工长返利、结算、合作商、识货之君</p>
+    </div>
+  </div>
+  <button class="to-top" id="to-top" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

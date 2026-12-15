@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>上架新商品 · 双兴供应链 · 管理后台操作手册</title>
+  <meta name="description" content="上架新商品的操作步骤：准备分类与供应商、手工新增商品、批量导入、上下架。">
+  <meta name="theme-color" content="#fbf3df">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="page-howto-products">
+  <a class="skip-link" href="#content">跳到正文</a>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="手册目录">
+      <a class="brand" href="index.html" aria-label="返回手册首页">
+        <img class="brand-logo" src="assets/logo.png" alt="" width="42" height="42">
+        <span class="brand-text"><strong>SUMSIG</strong><small>管理后台操作手册</small></span>
+      </a>
+      <nav class="sidebar-nav" aria-label="手册目录"><section class="nav-group">
+        <div class="nav-group-title">开始使用</div>
+        <nav class="nav-links" aria-label="开始使用"><a class="nav-link" href="index.html">首页</a>
+<a class="nav-link" href="start.html">快速开始</a>
+<a class="nav-link" href="login.html">登录与账号</a>
+<a class="nav-link" href="interface.html">界面说明</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">日常操作</div>
+        <nav class="nav-links" aria-label="日常操作"><a class="nav-link is-active" href="howto-products.html" aria-current="page">上架新商品</a>
+<a class="nav-link" href="howto-orders.html">处理订单</a>
+<a class="nav-link" href="howto-payout.html">给工长结算返利</a>
+<a class="nav-link" href="howto-partners.html">管理合作商</a>
+<a class="nav-link" href="howto-staff.html">员工与权限</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">主站模块</div>
+        <nav class="nav-links" aria-label="主站模块"><a class="nav-link" href="overview.html">数据概览</a>
+<a class="nav-link" href="partners.html">合作管理</a>
+<a class="nav-link" href="workers.html">工长管理</a>
+<a class="nav-link" href="users.html">用户管理</a>
+<a class="nav-link" href="groups.html">群聊管理</a>
+<a class="nav-link" href="goods.html">商品管理</a>
+<a class="nav-link" href="orders.html">订单管理</a>
+<a class="nav-link" href="oplogs.html">操作日志</a>
+<a class="nav-link" href="settings.html">内容与设置</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">其他站点</div>
+        <nav class="nav-links" aria-label="其他站点"><a class="nav-link" href="keeper.html">识货之君</a>
+<a class="nav-link" href="partner.html">商家站</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">其他</div>
+        <nav class="nav-links" aria-label="其他"><a class="nav-link" href="faq.html">常见问题</a></nav>
+      </section></nav>
+      <div class="sidebar-foot">
+        <span class="doc-version">更新于 2026 年 12 月</span>
+        <a class="sidebar-repo" href="https://github.com/QfangY/sumsig-admin-guide" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+      </div>
+    </aside>
+    <div class="view">
+      <header class="topbar">
+        <button class="menu-button" id="menu-button" type="button" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="breadcrumb" aria-label="当前位置"><a href="index.html">首页</a><span class="crumb-sep">/</span><span>日常操作</span><span class="crumb-sep">/</span><span class="crumb-current">上架新商品</span></nav>
+      <div class="topbar-actions">
+        <span class="demo-badge" title="页面中所有姓名、电话、金额等均为虚构演示数据">演示数据</span>
+        <button class="search-button" id="search-open" type="button" aria-label="搜索文档">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+          <span>搜索文档</span><kbd>Ctrl K</kbd>
+        </button>
+      </div>
+      </header>
+      <div class="page-wrap">
+        <main id="content" class="content">
+          <header class="doc-head">
+            <p class="eyebrow">日常操作</p>
+            <h1>上架新商品</h1>
+            <p class="lead">商品上架有两种方式：少量商品手工新增，成批商品用表格导入。上架前先确认供应来源和商品分类已经准备好。</p>
+          </header>
+          
+  <h2 id="prepare">开始前先准备两样东西</h2>
+  <ul>
+    <li><strong>供应来源（合作商）：</strong>如果商品由合作商供货，先在「合作管理 → 合作商概览」把合作商建好；如果主站自营，商品里的供应来源选「主站（不关联供应商）」即可。</li>
+    <li><strong>二级分类：</strong>商品必须挂在一个二级分类下。分类在「商品管理 → 商品编辑」页的「分类管理」页签维护。</li>
+  </ul>
+
+  <h2 id="categories">第一步：确认分类</h2>
+  <p>进入「商品管理 → 商品编辑」，页面默认停在「分类管理」。分类分一级和二级：一级只是分组标题，商品只能挂在二级分类下。</p>
+  <figure class="figure">
+    <div class="shot-wrap">
+      <a class="shot-link" href="assets/images/product-categories.webp" data-zoom data-caption="商品编辑页的分类管理">
+        <img src="assets/images/product-categories.webp" alt="商品编辑页的分类管理" loading="lazy" width="1440" height="900">
+      </a><span class="pin" style="left:13%;top:23.4%" aria-hidden="true">1</span><span class="pin" style="left:87.5%;top:29.1%" aria-hidden="true">2</span>
+    </div>
+    <figcaption>「分类管理」页签。先维护一级分类，再给二级分类选择所属的一级分类。</figcaption>
+  </figure><ul class="pin-legend"><li><b>1</b><span>在这里切换一级 / 二级分类</span></li><li><b>2</b><span>点【新增一级分类】新增；行末【编辑】【删除】维护已有分类</span></li></ul>
+  <p>需要新增分类时，点【新增一级分类】或对应的【新增二级分类】按钮，填写分类名称、排序，并在二级分类里勾选所属的一级分类。分类状态设为「启用」后才会出现在商品表单的分类下拉里。</p>
+
+  <h2 id="new">第二步：手工新增一个商品</h2>
+  <p>切到「商品编辑」页签。这里只显示已上架的商品；可在上方按供应商、一级分类、二级分类筛选，也可以直接搜索商品名、编号或简介。</p>
+  <figure class="figure">
+    <div class="shot-wrap">
+      <a class="shot-link" href="assets/images/product-list.webp" data-zoom data-caption="商品编辑页签与新增入口">
+        <img src="assets/images/product-list.webp" alt="商品编辑页签与新增入口" loading="lazy" width="1440" height="900">
+      </a><span class="pin" style="left:25.3%;top:16.3%" aria-hidden="true">1</span><span class="pin" style="left:18.5%;top:49.2%" aria-hidden="true">2</span><span class="pin" style="left:24.2%;top:49.2%" aria-hidden="true">3</span>
+    </div>
+    <figcaption>切换「商品编辑」页签后，工具栏里可以看到【新增商品】和【导入表格上架】。</figcaption>
+  </figure><ul class="pin-legend"><li><b>1</b><span>先切到「商品编辑」页签</span></li><li><b>2</b><span>少量商品：点【新增商品】</span></li><li><b>3</b><span>成批商品：点【导入表格上架】</span></li></ul>
+  <ol class="steps"><li>点【新增商品】，打开商品编辑弹窗。</li><li>填写<b>商品名称</b>。商品编号由系统自动给出（清单和导入都用这个编号识别商品）。</li><li>选择<b>供应来源</b>和<b>所属分类</b>。所属分类是必填项，只能选二级分类。</li><li>设置<b>成本占比</b>：有成本时必填（0.1–1）。售价的可选算法是「成本 ÷ 成本占比」，如果还手填了售价，系统会取两者中较高的一个。</li><li>按需填写<b>一级返点</b>和<b>二级贡献</b>（单位是 %）。这两个字段在新增时会预填「工长概览」里的默认比例；填 0 或留空表示该商品不参与对应返利。</li><li>在<b>规格售价设置</b>里至少填一条规格：规格名、成本（元）、库存（件）、售价（元）。可以点【添加规格】增加多条，也可以删除不需要的规格。</li><li>继续向下滚动弹窗，上传商品图片，填写使用说明、用量和简介。</li><li>点【保存】。保存成功后弹窗关闭，列表里会出现新商品。</li></ol>
+  <figure class="figure">
+    <div class="shot-wrap">
+      <a class="shot-link" href="assets/images/product-modal.webp" data-zoom data-caption="新增商品弹窗">
+        <img src="assets/images/product-modal.webp" alt="新增商品弹窗" loading="lazy" width="1440" height="900">
+      </a><span class="pin" style="left:40.5%;top:11.6%" aria-hidden="true">1</span><span class="pin" style="left:40.5%;top:33.3%" aria-hidden="true">2</span><span class="pin" style="left:16.9%;top:48.7%" aria-hidden="true">3</span><span class="pin" style="left:85.8%;top:91.6%" aria-hidden="true">4</span>
+    </div>
+    <figcaption>新增商品弹窗：左边是商品资料，右边是商品详情预览。鼠标滚轮向下可以继续填写图片、简介等内容。</figcaption>
+  </figure><ul class="pin-legend"><li><b>1</b><span>商品名称（必填）</span></li><li><b>2</b><span>所属分类（必填，只能选二级分类）</span></li><li><b>3</b><span>成本占比；有成本时必须填写</span></li><li><b>4</b><span>填写完成后点【保存】</span></li></ul>
+  <div class="callout is-warn"><div class="callout-title">商品保存失败时先看这三点</div><ul>
+    <li>有没有选<b>所属分类</b>。</li>
+    <li>规格里填了成本，但<b>成本占比</b>留空或为 0。</li>
+    <li>规格名、成本、售价至少填了能定价的一项；两条都为空时无法保存。</li>
+  </ul></div>
+
+  <h2 id="import">成批商品：用表格导入</h2>
+  <p>商品数量较多时，点【导入表格上架】。建议先在工具栏点【下载表单】，按导出的表格格式填写，再导入。</p>
+  <ol class="steps"><li>在商品编辑页选好筛选条件，点【下载表单】。勾选了商品时按勾选导出；未勾选时按当前筛选条件导出。</li><li>在导出的表格里按列填写商品名称、规格、成本、售价、库存、用量、用量说明。每行可以是同一个商品的不同规格，也可以是不同的商品。</li><li>回到「导入表格上架」，选择填好的表格文件。</li><li>在预览窗口核对每一行识别出来的商品、价格、分类和图片，有问题时先修正表格再重新导入。</li><li>确认无误后保存。导入成功后可以继续切换工作表继续导入。</li></ol>
+  <ul>
+    <li><strong>分类：</strong>优先使用全站公共分类；表格里的分类列或工作表名也可作为分类依据。同名分类会被复用。</li>
+    <li><strong>同名判定：</strong>主站按「名称 + 供应商 + 分类」区分商品。名称相同但分类不同，算两条商品，不会互相覆盖。</li>
+    <li><strong>价格：</strong>金额按「元」填写即可，带「元 / 桶」「元/㎡」等单位的写法也能识别。</li>
+    <li><strong>图片：</strong>表格里的图片会显示在预览中；导入后保存到商品图片里。</li>
+  </ul>
+
+  <h2 id="batch">上架后：批量修改与下架</h2>
+  <p>商品列表的工具栏支持勾选后批量处理：</p>
+  <ul>
+    <li><strong>修改成本占比 / 修改库存 / 修改分类 / 修改供应 / 修改返点 / 修改贡献：</strong>按弹窗提示填写新值，只改勾选的商品。</li>
+    <li><strong>下架所选：</strong>把勾选商品的状态改为已下架。下架后不会出现在商品编辑列表，也不会出现在小程序选购页。</li>
+    <li><strong>一键排序：</strong>把当前二级分类下商品的序号压紧为连续序号；小程序里的商品顺序由「排序值」决定。</li>
+    <li><strong>AI 补用量 / AI 补简介：</strong>由系统自动补充使用说明和简介。需要后端已配置 AI 能力；补不出来时请手工填写。</li>
+  </ul>
+  <p>已下架的商品统一在「商品管理 → 商品下架」里查看。勾选后可批量恢复上架，也可以逐行点【恢复上架】。</p>
+  <figure class="figure">
+    <div class="shot-wrap">
+      <a class="shot-link" href="assets/images/product-off-sale.webp" data-zoom data-caption="商品下架页面">
+        <img src="assets/images/product-off-sale.webp" alt="商品下架页面" loading="lazy" width="1440" height="900">
+      </a><span class="pin" style="left:15.5%;top:17.4%" aria-hidden="true">1</span><span class="pin" style="left:94.7%;top:17.4%" aria-hidden="true">2</span>
+    </div>
+    <figcaption>商品下架页面只列出已下架商品。恢复上架只改状态，不改规格、价格和库存。</figcaption>
+  </figure><ul class="pin-legend"><li><b>1</b><span>勾选要恢复的商品</span></li><li><b>2</b><span>点【恢复上架】批量恢复；也可以在行末单件恢复</span></li></ul>
+  
+          <nav class="pager" aria-label="上下页"><a class="pager-card pager-prev" href="interface.html">
+        <small>← 上一页</small>
+        <strong>界面说明</strong>
+      </a><a class="pager-card pager-next" href="howto-orders.html">
+        <small>下一页 →</small>
+        <strong>处理订单</strong>
+      </a></nav>
+        </main>
+        <aside class="toc" id="toc" aria-label="本页目录"></aside>
+      </div>
+      <footer class="site-footer">
+        <span>双兴供应链 · 管理后台操作手册 · 双兴供应链（SUMSIG）</span>
+        <span>截图使用虚构演示数据 · 更新于 2026 年 12 月</span>
+        <a href="https://github.com/QfangY/sumsig-admin-guide" target="_blank" rel="noopener">GitHub</a>
+      </footer>
+    </div>
+  </div>
+  <div class="nav-backdrop" id="nav-backdrop" hidden></div>
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="查看大图">
+    <button class="lightbox-close" type="button" aria-label="关闭大图">×</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+  <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="搜索文档">
+    <div class="search-panel">
+      <div class="search-head">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+        <input id="search-input" type="search" placeholder="搜索功能、操作或页面名称…" autocomplete="off" aria-label="搜索关键词">
+        <button class="search-close" id="search-close" type="button" aria-label="关闭搜索">Esc</button>
+      </div>
+      <div class="search-results" id="search-results" aria-live="polite"></div>
+      <p class="search-hint">例如：上架商品、工长返利、结算、合作商、识货之君</p>
+    </div>
+  </div>
+  <button class="to-top" id="to-top" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

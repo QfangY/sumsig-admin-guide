@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>员工与权限 · 双兴供应链 · 管理后台操作手册</title>
+  <meta name="description" content="员工与权限：小程序员工管理、审核员设置、后台三类账号的来源。">
+  <meta name="theme-color" content="#fbf3df">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="page-howto-staff">
+  <a class="skip-link" href="#content">跳到正文</a>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="手册目录">
+      <a class="brand" href="index.html" aria-label="返回手册首页">
+        <img class="brand-logo" src="assets/logo.png" alt="" width="42" height="42">
+        <span class="brand-text"><strong>SUMSIG</strong><small>管理后台操作手册</small></span>
+      </a>
+      <nav class="sidebar-nav" aria-label="手册目录"><section class="nav-group">
+        <div class="nav-group-title">开始使用</div>
+        <nav class="nav-links" aria-label="开始使用"><a class="nav-link" href="index.html">首页</a>
+<a class="nav-link" href="start.html">快速开始</a>
+<a class="nav-link" href="login.html">登录与账号</a>
+<a class="nav-link" href="interface.html">界面说明</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">日常操作</div>
+        <nav class="nav-links" aria-label="日常操作"><a class="nav-link" href="howto-products.html">上架新商品</a>
+<a class="nav-link" href="howto-orders.html">处理订单</a>
+<a class="nav-link" href="howto-payout.html">给工长结算返利</a>
+<a class="nav-link" href="howto-partners.html">管理合作商</a>
+<a class="nav-link is-active" href="howto-staff.html" aria-current="page">员工与权限</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">主站模块</div>
+        <nav class="nav-links" aria-label="主站模块"><a class="nav-link" href="overview.html">数据概览</a>
+<a class="nav-link" href="partners.html">合作管理</a>
+<a class="nav-link" href="workers.html">工长管理</a>
+<a class="nav-link" href="users.html">用户管理</a>
+<a class="nav-link" href="groups.html">群聊管理</a>
+<a class="nav-link" href="goods.html">商品管理</a>
+<a class="nav-link" href="orders.html">订单管理</a>
+<a class="nav-link" href="oplogs.html">操作日志</a>
+<a class="nav-link" href="settings.html">内容与设置</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">其他站点</div>
+        <nav class="nav-links" aria-label="其他站点"><a class="nav-link" href="keeper.html">识货之君</a>
+<a class="nav-link" href="partner.html">商家站</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">其他</div>
+        <nav class="nav-links" aria-label="其他"><a class="nav-link" href="faq.html">常见问题</a></nav>
+      </section></nav>
+      <div class="sidebar-foot">
+        <span class="doc-version">更新于 2026 年 12 月</span>
+        <a class="sidebar-repo" href="https://github.com/QfangY/sumsig-admin-guide" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+      </div>
+    </aside>
+    <div class="view">
+      <header class="topbar">
+        <button class="menu-button" id="menu-button" type="button" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="breadcrumb" aria-label="当前位置"><a href="index.html">首页</a><span class="crumb-sep">/</span><span>日常操作</span><span class="crumb-sep">/</span><span class="crumb-current">员工与权限</span></nav>
+      <div class="topbar-actions">
+        <span class="demo-badge" title="页面中所有姓名、电话、金额等均为虚构演示数据">演示数据</span>
+        <button class="search-button" id="search-open" type="button" aria-label="搜索文档">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+          <span>搜索文档</span><kbd>Ctrl K</kbd>
+        </button>
+      </div>
+      </header>
+      <div class="page-wrap">
+        <main id="content" class="content">
+          <header class="doc-head">
+            <p class="eyebrow">日常操作</p>
+            <h1>员工与权限</h1>
+            <p class="lead">小程序里的「员工」和后台网页账号是两套东西。这一页说明怎么给小程序加员工、怎么加接单审核员，以及三类后台账号分别在哪里创建。</p>
+          </header>
+          
+  <h2 id="staff">给小程序加员工</h2>
+  <p>进入「内容与设置 → 员工管理」。这里维护的是小程序的员工名单：名单里的员工用微信身份在小程序里使用员工功能（看全部订单、代下单、发货、建群等）。</p>
+  <figure class="figure">
+    <div class="shot-wrap">
+      <a class="shot-link" href="assets/images/staff.webp" data-zoom data-caption="员工管理页面">
+        <img src="assets/images/staff.webp" alt="员工管理页面" loading="lazy" width="1440" height="900">
+      </a><span class="pin" style="left:25.7%;top:28%" aria-hidden="true">1</span><span class="pin" style="left:53.1%;top:28%" aria-hidden="true">2</span><span class="pin" style="left:89.9%;top:40.7%" aria-hidden="true">3</span>
+    </div>
+    <figcaption>员工管理页面：可以按昵称、序列号或 openid 搜索用户并添加；开发者账号只展示、不能在这里移除。</figcaption>
+  </figure><ul class="pin-legend"><li><b>1</b><span>搜索已有的小程序用户</span></li><li><b>2</b><span>点【添加员工】把人加入名单</span></li><li><b>3</b><span>行末【移除】可移除员工；开发者不可在这里移除</span></li></ul>
+  <ol class="steps"><li>向要添加的同事要他的 openid（或在小程序里确认他的昵称 / 序列号）。</li><li>在员工管理的搜索框里搜索该用户，确认名字和头像无误。</li><li>点【添加员工】。</li><li>让对方重新进入小程序，员工入口就会生效。</li></ol>
+  <div class="callout is-note"><div class="callout-title">员工名单不等于后台账号</div><p>员工/开发者没有后台网页的账号密码，他们是用微信在小程序里工作。后台网页登录只接受管理员账号、合作商账号和识货之君账号。要给同事开后台权限，请按下方三类账号的创建位置分别创建。</p></div>
+
+  <h2 id="accounts">三类后台账号分别在哪里创建</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>账号类型</th><th>创建位置</th><th>维护方式</th></tr></thead>
+    <tbody><tr><td>老板 / 运营（管理员）</td><td>系统初始化时由系统管理员创建</td><td>联系系统管理员；后台没有自助注册入口</td></tr><tr><td>识货之君</td><td>主站「商品管理 → 识货之君」</td><td>可查看密码、改密、停用、删除</td></tr><tr><td>合作商家</td><td>主站「合作管理 → 合作商概览 → 新增合作商」</td><td>在合作商列表行末【编辑】修改</td></tr></tbody>
+  </table></div>
+  <figure class="figure">
+    <div class="shot-wrap">
+      <a class="shot-link" href="assets/images/keepers.webp" data-zoom data-caption="识货之君账号管理">
+        <img src="assets/images/keepers.webp" alt="识货之君账号管理" loading="lazy" width="1440" height="900">
+      </a>
+    </div>
+    <figcaption>主站「商品管理 → 识货之君」页面：新增受限运营账号，并查看、改密、停用或删除。</figcaption>
+  </figure>
+
+  <h2 id="reviewers">设置工长接单审核员</h2>
+  <p>如果某个员工需要在小程序里处理「工长接单申请」，需要把他加入「工长管理 → 审核管理」。</p>
+  <ol class="steps"><li>进入「工长管理 → 审核管理」。</li><li>输入员工的专属序列号（8 位），按页面提示添加。</li><li>只有名单里的员工，小程序的「消息」里才会出现「申请」标签，才能查看并通过或拒绝接单申请。</li></ol>
+  <p>相关操作：给员工开放小程序员工能力 → 本页；给员工开放接单审核 → 审核管理；给外部商家开商家站 → 合作商概览；给运营开受限商品维护 → 识货之君。</p>
+  
+          <nav class="pager" aria-label="上下页"><a class="pager-card pager-prev" href="howto-partners.html">
+        <small>← 上一页</small>
+        <strong>管理合作商</strong>
+      </a><a class="pager-card pager-next" href="overview.html">
+        <small>下一页 →</small>
+        <strong>数据概览</strong>
+      </a></nav>
+        </main>
+        <aside class="toc" id="toc" aria-label="本页目录"></aside>
+      </div>
+      <footer class="site-footer">
+        <span>双兴供应链 · 管理后台操作手册 · 双兴供应链（SUMSIG）</span>
+        <span>截图使用虚构演示数据 · 更新于 2026 年 12 月</span>
+        <a href="https://github.com/QfangY/sumsig-admin-guide" target="_blank" rel="noopener">GitHub</a>
+      </footer>
+    </div>
+  </div>
+  <div class="nav-backdrop" id="nav-backdrop" hidden></div>
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="查看大图">
+    <button class="lightbox-close" type="button" aria-label="关闭大图">×</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+  <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="搜索文档">
+    <div class="search-panel">
+      <div class="search-head">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+        <input id="search-input" type="search" placeholder="搜索功能、操作或页面名称…" autocomplete="off" aria-label="搜索关键词">
+        <button class="search-close" id="search-close" type="button" aria-label="关闭搜索">Esc</button>
+      </div>
+      <div class="search-results" id="search-results" aria-live="polite"></div>
+      <p class="search-hint">例如：上架商品、工长返利、结算、合作商、识货之君</p>
+    </div>
+  </div>
+  <button class="to-top" id="to-top" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

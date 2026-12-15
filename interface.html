@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>界面说明 · 双兴供应链 · 管理后台操作手册</title>
+  <meta name="description" content="主站界面说明：左侧目录、顶部信息、列表筛选、分页、刷新与弹窗。">
+  <meta name="theme-color" content="#fbf3df">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="page-interface">
+  <a class="skip-link" href="#content">跳到正文</a>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="手册目录">
+      <a class="brand" href="index.html" aria-label="返回手册首页">
+        <img class="brand-logo" src="assets/logo.png" alt="" width="42" height="42">
+        <span class="brand-text"><strong>SUMSIG</strong><small>管理后台操作手册</small></span>
+      </a>
+      <nav class="sidebar-nav" aria-label="手册目录"><section class="nav-group">
+        <div class="nav-group-title">开始使用</div>
+        <nav class="nav-links" aria-label="开始使用"><a class="nav-link" href="index.html">首页</a>
+<a class="nav-link" href="start.html">快速开始</a>
+<a class="nav-link" href="login.html">登录与账号</a>
+<a class="nav-link is-active" href="interface.html" aria-current="page">界面说明</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">日常操作</div>
+        <nav class="nav-links" aria-label="日常操作"><a class="nav-link" href="howto-products.html">上架新商品</a>
+<a class="nav-link" href="howto-orders.html">处理订单</a>
+<a class="nav-link" href="howto-payout.html">给工长结算返利</a>
+<a class="nav-link" href="howto-partners.html">管理合作商</a>
+<a class="nav-link" href="howto-staff.html">员工与权限</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">主站模块</div>
+        <nav class="nav-links" aria-label="主站模块"><a class="nav-link" href="overview.html">数据概览</a>
+<a class="nav-link" href="partners.html">合作管理</a>
+<a class="nav-link" href="workers.html">工长管理</a>
+<a class="nav-link" href="users.html">用户管理</a>
+<a class="nav-link" href="groups.html">群聊管理</a>
+<a class="nav-link" href="goods.html">商品管理</a>
+<a class="nav-link" href="orders.html">订单管理</a>
+<a class="nav-link" href="oplogs.html">操作日志</a>
+<a class="nav-link" href="settings.html">内容与设置</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">其他站点</div>
+        <nav class="nav-links" aria-label="其他站点"><a class="nav-link" href="keeper.html">识货之君</a>
+<a class="nav-link" href="partner.html">商家站</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">其他</div>
+        <nav class="nav-links" aria-label="其他"><a class="nav-link" href="faq.html">常见问题</a></nav>
+      </section></nav>
+      <div class="sidebar-foot">
+        <span class="doc-version">更新于 2026 年 12 月</span>
+        <a class="sidebar-repo" href="https://github.com/QfangY/sumsig-admin-guide" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+      </div>
+    </aside>
+    <div class="view">
+      <header class="topbar">
+        <button class="menu-button" id="menu-button" type="button" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="breadcrumb" aria-label="当前位置"><a href="index.html">首页</a><span class="crumb-sep">/</span><span>开始使用</span><span class="crumb-sep">/</span><span class="crumb-current">界面说明</span></nav>
+      <div class="topbar-actions">
+        <span class="demo-badge" title="页面中所有姓名、电话、金额等均为虚构演示数据">演示数据</span>
+        <button class="search-button" id="search-open" type="button" aria-label="搜索文档">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+          <span>搜索文档</span><kbd>Ctrl K</kbd>
+        </button>
+      </div>
+      </header>
+      <div class="page-wrap">
+        <main id="content" class="content">
+          <header class="doc-head">
+            <p class="eyebrow">开始使用</p>
+            <h1>界面说明</h1>
+            <p class="lead">看懂主站界面的四个部分：左侧目录、顶部标题与时间、列表页工具区、弹窗。后面每个页面的操作都建立在这些通用规则上。</p>
+          </header>
+          
+  <h2 id="left-menu">左侧目录：九个分组</h2>
+  <p>主站左侧共有九个分组。点击分组标题会展开 / 收起；展开后点击页面名称进入对应功能。当前所在页面的菜单项是黑底黄字。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>分组</th><th>包含页面</th></tr></thead>
+    <tbody><tr><td>数据概览</td><td>数据概览</td></tr><tr><td>合作管理</td><td>合作商概览、合作商产品、合作商订单、合作商账单</td></tr><tr><td>工长管理</td><td>工长概览、工长代理、创始人、工长业主、工长订单、业务评分、工长返利、审核管理</td></tr><tr><td>用户管理</td><td>用户概览、所有用户、资料用户、下单用户</td></tr><tr><td>群聊管理</td><td>群聊概览、群聊查看</td></tr><tr><td>商品管理</td><td>商品概览、商品编辑、商品下架、识货之君</td></tr><tr><td>订单管理</td><td>订单概览、全部订单</td></tr><tr><td>操作日志</td><td>操作日志概览、操作日志详情</td></tr><tr><td>内容与设置</td><td>内容插入、方案制定、双平台数据、支付设置、员工管理</td></tr></tbody>
+  </table></div>
+  <p>菜单顺序和主站左侧完全一致。想知道某一页是做什么的，直接打开对应分组页面即可。</p>
+
+  <h2 id="top">顶部标题与数据时间</h2>
+  <ul>
+    <li><strong>页面标题和副标题：</strong>说明当前页面的用途。例如「全部订单」副标题会说明哪些订单会被统计。</li>
+    <li><strong>数据更新于：</strong>位于页面右上角，告诉你这一次数据是从服务端拉取的时间。看到时间较旧，可以点页面里的【刷新】或重新点当前菜单。</li>
+    <li><strong>提示消息：</strong>保存、删除、导出等操作的结果会出现在顶部消息区；出错时也会给出原因。</li>
+    <li><strong>页面说明：</strong>标题下方的浅色文字说明当前页面的用途和统计口径，操作前可以先看一眼。</li>
+  </ul>
+
+  <h2 id="list">列表页的通用操作</h2>
+  <p>后台大多数页面都是「上方筛选 + 下方表格」的结构。下面以商品编辑页为例：</p>
+  <figure class="figure">
+    <div class="shot-wrap">
+      <a class="shot-link" href="assets/images/product-list.webp" data-zoom data-caption="商品编辑列表页工具区">
+        <img src="assets/images/product-list.webp" alt="商品编辑列表页工具区" loading="lazy" width="1440" height="900">
+      </a><span class="pin" style="left:25%;top:16.2%" aria-hidden="true">1</span><span class="pin" style="left:18.5%;top:49.2%" aria-hidden="true">2</span>
+    </div>
+    <figcaption>列表页上方依次是页内页签、筛选区、工具栏和列表。表格较宽时可以横向滚动。</figcaption>
+  </figure><ul class="pin-legend"><li><b>1</b><span>页内页签：在分类管理和商品编辑之间切换</span></li><li><b>2</b><span>工具栏按钮：针对整个列表或勾选的行操作</span></li></ul>
+  <ul>
+    <li><strong>搜索框：</strong>按名称、编号等筛选当前列表。关键词会即时生效。</li>
+    <li><strong>筛选标签 / 下拉框：</strong>如供应商、分类、状态。选中后表格只显示符合条件的行；切回「全部」恢复。</li>
+    <li><strong>日期范围：</strong>很多统计和列表支持按开始 / 结束日期查看；有些页面默认「本月 1 日 ~ 今天」。</li>
+    <li><strong>勾选框：</strong>勾选行之后，工具栏上的批量操作（下架、修改、删除等）只作用于勾选的行；不勾选时通常是「当前筛选下全部」或需要先勾选。</li>
+    <li><strong>分页与每页条数：</strong>表格底部可以翻页，部分页面可切换每页 5 / 8 / 10 / 15 / 20 条。</li>
+    <li><strong>横向滚动：</strong>订单、返利等宽表格右侧还有列。先滚到底 / 滚到右，才能看到「状态」「操作」等列。</li>
+    <li><strong>导出：</strong>【下载表单】【打印报表】等按钮会下载 Excel（.xlsx）；「保存图片 / 保存表格」会把订单清单或施工单保存为文件。</li>
+  </ul>
+
+  <h2 id="dialogs">弹窗与确认</h2>
+  <ul>
+    <li><strong>新增 / 编辑弹窗：</strong>点【新增】或行末【编辑】打开，填完后点【保存】。弹窗里带红色 * 的是必填项。</li>
+    <li><strong>删除 / 注销确认：</strong>点【删除】后会再次确认。删除类操作通常不可恢复，请先看清楚影响范围。</li>
+    <li><strong>保存后列表会自动刷新：</strong>写操作成功后，当前页面会重新拉取数据，一般不需要手动刷新整页。</li>
+  </ul>
+
+  <h2 id="refresh">为什么数据没立刻变？</h2>
+  <p>为了提高切换页面的速度，后台会短暂缓存刚读过的列表，并在后台静默重新拉取。写入成功后会自动清掉缓存并刷新当前页。如果你看到的是旧数据：</p>
+  <ol class="steps"><li>等几秒，页面可能正在后台更新。</li><li>点页面里的【刷新】按钮。</li><li>再点一次左侧当前菜单项，会强制重新加载当前页。</li><li>仍不更新时，刷新浏览器页面（按 Ctrl + F5 可选）。</li></ol>
+  <div class="callout is-note"><div class="callout-title">数据量过大时</div><p>如果右上角出现「数据量超出统计上限」之类的提示，说明某个集合的记录太多，统计结果可能偏小。请缩小日期范围或到明细页查看。</p></div>
+
+  <h2 id="remember">刷新后还在原页面</h2>
+  <p>当前页面会记录在浏览器地址的 <code>#</code> 后面（例如 <code>#products</code>）。刷新页面、前进或后退都会回到原来的模块和页内页签；每个模块的滚动位置也会被记住。地址里只放页面名称，不包含客户姓名、手机号等业务数据。</p>
+  
+          <nav class="pager" aria-label="上下页"><a class="pager-card pager-prev" href="login.html">
+        <small>← 上一页</small>
+        <strong>登录与账号</strong>
+      </a><a class="pager-card pager-next" href="howto-products.html">
+        <small>下一页 →</small>
+        <strong>上架新商品</strong>
+      </a></nav>
+        </main>
+        <aside class="toc" id="toc" aria-label="本页目录"></aside>
+      </div>
+      <footer class="site-footer">
+        <span>双兴供应链 · 管理后台操作手册 · 双兴供应链（SUMSIG）</span>
+        <span>截图使用虚构演示数据 · 更新于 2026 年 12 月</span>
+        <a href="https://github.com/QfangY/sumsig-admin-guide" target="_blank" rel="noopener">GitHub</a>
+      </footer>
+    </div>
+  </div>
+  <div class="nav-backdrop" id="nav-backdrop" hidden></div>
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="查看大图">
+    <button class="lightbox-close" type="button" aria-label="关闭大图">×</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+  <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="搜索文档">
+    <div class="search-panel">
+      <div class="search-head">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+        <input id="search-input" type="search" placeholder="搜索功能、操作或页面名称…" autocomplete="off" aria-label="搜索关键词">
+        <button class="search-close" id="search-close" type="button" aria-label="关闭搜索">Esc</button>
+      </div>
+      <div class="search-results" id="search-results" aria-live="polite"></div>
+      <p class="search-hint">例如：上架商品、工长返利、结算、合作商、识货之君</p>
+    </div>
+  </div>
+  <button class="to-top" id="to-top" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

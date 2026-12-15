@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>管理合作商 · 双兴供应链 · 管理后台操作手册</title>
+  <meta name="description" content="管理合作商：新增合作商账号、维护账号密码、查看合作商产品/订单/账单、删除注意。">
+  <meta name="theme-color" content="#fbf3df">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="page-howto-partners">
+  <a class="skip-link" href="#content">跳到正文</a>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="手册目录">
+      <a class="brand" href="index.html" aria-label="返回手册首页">
+        <img class="brand-logo" src="assets/logo.png" alt="" width="42" height="42">
+        <span class="brand-text"><strong>SUMSIG</strong><small>管理后台操作手册</small></span>
+      </a>
+      <nav class="sidebar-nav" aria-label="手册目录"><section class="nav-group">
+        <div class="nav-group-title">开始使用</div>
+        <nav class="nav-links" aria-label="开始使用"><a class="nav-link" href="index.html">首页</a>
+<a class="nav-link" href="start.html">快速开始</a>
+<a class="nav-link" href="login.html">登录与账号</a>
+<a class="nav-link" href="interface.html">界面说明</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">日常操作</div>
+        <nav class="nav-links" aria-label="日常操作"><a class="nav-link" href="howto-products.html">上架新商品</a>
+<a class="nav-link" href="howto-orders.html">处理订单</a>
+<a class="nav-link" href="howto-payout.html">给工长结算返利</a>
+<a class="nav-link is-active" href="howto-partners.html" aria-current="page">管理合作商</a>
+<a class="nav-link" href="howto-staff.html">员工与权限</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">主站模块</div>
+        <nav class="nav-links" aria-label="主站模块"><a class="nav-link" href="overview.html">数据概览</a>
+<a class="nav-link" href="partners.html">合作管理</a>
+<a class="nav-link" href="workers.html">工长管理</a>
+<a class="nav-link" href="users.html">用户管理</a>
+<a class="nav-link" href="groups.html">群聊管理</a>
+<a class="nav-link" href="goods.html">商品管理</a>
+<a class="nav-link" href="orders.html">订单管理</a>
+<a class="nav-link" href="oplogs.html">操作日志</a>
+<a class="nav-link" href="settings.html">内容与设置</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">其他站点</div>
+        <nav class="nav-links" aria-label="其他站点"><a class="nav-link" href="keeper.html">识货之君</a>
+<a class="nav-link" href="partner.html">商家站</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">其他</div>
+        <nav class="nav-links" aria-label="其他"><a class="nav-link" href="faq.html">常见问题</a></nav>
+      </section></nav>
+      <div class="sidebar-foot">
+        <span class="doc-version">更新于 2026 年 12 月</span>
+        <a class="sidebar-repo" href="https://github.com/QfangY/sumsig-admin-guide" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+      </div>
+    </aside>
+    <div class="view">
+      <header class="topbar">
+        <button class="menu-button" id="menu-button" type="button" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="breadcrumb" aria-label="当前位置"><a href="index.html">首页</a><span class="crumb-sep">/</span><span>日常操作</span><span class="crumb-sep">/</span><span class="crumb-current">管理合作商</span></nav>
+      <div class="topbar-actions">
+        <span class="demo-badge" title="页面中所有姓名、电话、金额等均为虚构演示数据">演示数据</span>
+        <button class="search-button" id="search-open" type="button" aria-label="搜索文档">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+          <span>搜索文档</span><kbd>Ctrl K</kbd>
+        </button>
+      </div>
+      </header>
+      <div class="page-wrap">
+        <main id="content" class="content">
+          <header class="doc-head">
+            <p class="eyebrow">日常操作</p>
+            <h1>管理合作商</h1>
+            <p class="lead">合作商（也就是商家）在主站里开账号、维护密码，并用同一个登录页进入自己的商家中心。这里也说明合作商概览里每个页面的用途。</p>
+          </header>
+          
+  <h2 id="overview">合作商概览</h2>
+  <p>进入「合作管理 → 合作商概览」。上方是新增（今日）、已合作、产品、订单、成交五张卡片；下方是合作商列表，可以直接维护登录账号与明文密码。</p>
+  <figure class="figure">
+    <div class="shot-wrap">
+      <a class="shot-link" href="assets/images/partners-list.webp" data-zoom data-caption="合作商概览列表">
+        <img src="assets/images/partners-list.webp" alt="合作商概览列表" loading="lazy" width="1440" height="900">
+      </a><span class="pin" style="left:30.3%;top:53.3%" aria-hidden="true">1</span><span class="pin" style="left:87.5%;top:53.3%" aria-hidden="true">2</span><span class="pin" style="left:88.8%;top:61.9%" aria-hidden="true">3</span>
+    </div>
+    <figcaption>合作商概览的列表区域。可以搜索、勾选、删除，也可以逐行编辑账号密码。</figcaption>
+  </figure><ul class="pin-legend"><li><b>1</b><span>按名称 / 账号搜索</span></li><li><b>2</b><span>点【新增合作商】创建账号</span></li><li><b>3</b><span>行末【编辑】修改名称、账号、密码和启用状态</span></li></ul>
+
+  <h2 id="add">新增一个合作商账号</h2>
+  <ol class="steps"><li>点【新增合作商】，填写合作商名称、登录账号和登录密码。</li><li>确认「账号状态」勾选了启用，点【创建】。</li><li>把登录账号和密码交给合作商的对接人；对方在同一个后台登录页输入账号密码，就会进入「商家中心」。</li><li>合作商登录后只能看到自己的数据，左侧只有「数据概览 / 商品管理 / 商品下架 / 订单管理 / 账单」。</li></ol>
+  <figure class="figure">
+    <div class="shot-wrap">
+      <a class="shot-link" href="assets/images/partners-add.webp" data-zoom data-caption="新增合作商弹窗">
+        <img src="assets/images/partners-add.webp" alt="新增合作商弹窗" loading="lazy" width="1440" height="900">
+      </a><span class="pin" style="left:40.2%;top:36.2%" aria-hidden="true">1</span><span class="pin" style="left:40.2%;top:44.8%" aria-hidden="true">2</span><span class="pin" style="left:40.2%;top:53.3%" aria-hidden="true">3</span><span class="pin" style="left:67.5%;top:73.8%" aria-hidden="true">4</span>
+    </div>
+    <figcaption>新增合作商弹窗：商家名称、登录账号、登录密码和启用状态。</figcaption>
+  </figure>
+  <ul>
+    <li><strong>登录账号：</strong>按弹窗提示填写，不能与其他合作商、后台管理员账号重名。</li>
+    <li><strong>密码：</strong>按弹窗提示的长度要求填写；密码在后台以明文保存，页面可以直接查看和修改。</li>
+    <li><strong>修改账号或停用：</strong>会让该合作商已登录的会话立即失效，对方需要重新登录。</li>
+  </ul>
+
+  <h2 id="delete">删除合作商前必须知道</h2>
+  <div class="callout is-warn"><div class="callout-title">删除不可恢复</div><p>删除合作商时：</p>
+    <ul>
+      <li>名下商品会被一起彻底删除（包括商品记录和云存储图片）。</li>
+      <li>该合作商创建的分类，如果没有其他商品在用，会被清理；有商品在用的部分会转成公共分类保留。</li>
+      <li>历史订单保留，但该合作商会从商品供应商筛选里消失。</li>
+    </ul>
+    <p>删除前请先确认是否真的不再合作，并考虑是否只需要停用账号。</p></div>
+
+  <h2 id="data">三个只读视图：产品、订单、账单</h2>
+  <h3>合作商产品</h3>
+  <p>按「商家 → 分类 → 商品」逐级查看合作商在售商品。这不是全平台商品视图；要按商家筛选产品时用这里最方便。</p>
+  <figure class="figure">
+    <div class="shot-wrap">
+      <a class="shot-link" href="assets/images/partner-products.webp" data-zoom data-caption="合作商产品页面">
+        <img src="assets/images/partner-products.webp" alt="合作商产品页面" loading="lazy" width="1440" height="900">
+      </a>
+    </div>
+    <figcaption>合作商产品页面：先选商家，再按分类或名称查看该商家的商品。</figcaption>
+  </figure>
+  <h3>合作商订单</h3>
+  <p>按商家查看卖出的订单明细。默认是「全部商家」；同一张订单里有不同商家的商品时，各商家各占一行，最前面的「合作商」列标明归属。</p>
+  <figure class="figure">
+    <div class="shot-wrap">
+      <a class="shot-link" href="assets/images/partner-orders.webp" data-zoom data-caption="合作商订单页面">
+        <img src="assets/images/partner-orders.webp" alt="合作商订单页面" loading="lazy" width="1440" height="900">
+      </a>
+    </div>
+    <figcaption>合作商订单页面：可以按商家、状态或日期筛选；清单列导出的文件只包含该商家的商品。</figcaption>
+  </figure>
+  <h3>合作商账单</h3>
+  <p>按月查看哪些合作商卖出了商品、成交单数和卖出总金额。这里只是销售汇总，不包含打款和结算内容。</p>
+  <figure class="figure">
+    <div class="shot-wrap">
+      <a class="shot-link" href="assets/images/partner-bills.webp" data-zoom data-caption="合作商账单页面">
+        <img src="assets/images/partner-bills.webp" alt="合作商账单页面" loading="lazy" width="1440" height="900">
+      </a>
+    </div>
+    <figcaption>合作商账单页面：选择月份查看每个合作商的成交单数与卖出金额。</figcaption>
+  </figure>
+  <div class="callout is-note"><div class="callout-title">退款边界</div><p>退全款订单不出现在合作商订单、材料费、账单和各项统计里；部分退款订单按整单保留比例折算金额，明细行保留原单价和件数。</p></div>
+  
+          <nav class="pager" aria-label="上下页"><a class="pager-card pager-prev" href="howto-payout.html">
+        <small>← 上一页</small>
+        <strong>给工长结算返利</strong>
+      </a><a class="pager-card pager-next" href="howto-staff.html">
+        <small>下一页 →</small>
+        <strong>员工与权限</strong>
+      </a></nav>
+        </main>
+        <aside class="toc" id="toc" aria-label="本页目录"></aside>
+      </div>
+      <footer class="site-footer">
+        <span>双兴供应链 · 管理后台操作手册 · 双兴供应链（SUMSIG）</span>
+        <span>截图使用虚构演示数据 · 更新于 2026 年 12 月</span>
+        <a href="https://github.com/QfangY/sumsig-admin-guide" target="_blank" rel="noopener">GitHub</a>
+      </footer>
+    </div>
+  </div>
+  <div class="nav-backdrop" id="nav-backdrop" hidden></div>
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="查看大图">
+    <button class="lightbox-close" type="button" aria-label="关闭大图">×</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+  <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="搜索文档">
+    <div class="search-panel">
+      <div class="search-head">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+        <input id="search-input" type="search" placeholder="搜索功能、操作或页面名称…" autocomplete="off" aria-label="搜索关键词">
+        <button class="search-close" id="search-close" type="button" aria-label="关闭搜索">Esc</button>
+      </div>
+      <div class="search-results" id="search-results" aria-live="polite"></div>
+      <p class="search-hint">例如：上架商品、工长返利、结算、合作商、识货之君</p>
+    </div>
+  </div>
+  <button class="to-top" id="to-top" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

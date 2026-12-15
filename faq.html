@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>常见问题 · 双兴供应链 · 管理后台操作手册</title>
+  <meta name="description" content="管理后台常见问题：登录、数据刷新、商品保存、工长结算、合作商、权限。">
+  <meta name="theme-color" content="#fbf3df">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="page-faq">
+  <a class="skip-link" href="#content">跳到正文</a>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="手册目录">
+      <a class="brand" href="index.html" aria-label="返回手册首页">
+        <img class="brand-logo" src="assets/logo.png" alt="" width="42" height="42">
+        <span class="brand-text"><strong>SUMSIG</strong><small>管理后台操作手册</small></span>
+      </a>
+      <nav class="sidebar-nav" aria-label="手册目录"><section class="nav-group">
+        <div class="nav-group-title">开始使用</div>
+        <nav class="nav-links" aria-label="开始使用"><a class="nav-link" href="index.html">首页</a>
+<a class="nav-link" href="start.html">快速开始</a>
+<a class="nav-link" href="login.html">登录与账号</a>
+<a class="nav-link" href="interface.html">界面说明</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">日常操作</div>
+        <nav class="nav-links" aria-label="日常操作"><a class="nav-link" href="howto-products.html">上架新商品</a>
+<a class="nav-link" href="howto-orders.html">处理订单</a>
+<a class="nav-link" href="howto-payout.html">给工长结算返利</a>
+<a class="nav-link" href="howto-partners.html">管理合作商</a>
+<a class="nav-link" href="howto-staff.html">员工与权限</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">主站模块</div>
+        <nav class="nav-links" aria-label="主站模块"><a class="nav-link" href="overview.html">数据概览</a>
+<a class="nav-link" href="partners.html">合作管理</a>
+<a class="nav-link" href="workers.html">工长管理</a>
+<a class="nav-link" href="users.html">用户管理</a>
+<a class="nav-link" href="groups.html">群聊管理</a>
+<a class="nav-link" href="goods.html">商品管理</a>
+<a class="nav-link" href="orders.html">订单管理</a>
+<a class="nav-link" href="oplogs.html">操作日志</a>
+<a class="nav-link" href="settings.html">内容与设置</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">其他站点</div>
+        <nav class="nav-links" aria-label="其他站点"><a class="nav-link" href="keeper.html">识货之君</a>
+<a class="nav-link" href="partner.html">商家站</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">其他</div>
+        <nav class="nav-links" aria-label="其他"><a class="nav-link is-active" href="faq.html" aria-current="page">常见问题</a></nav>
+      </section></nav>
+      <div class="sidebar-foot">
+        <span class="doc-version">更新于 2026 年 12 月</span>
+        <a class="sidebar-repo" href="https://github.com/QfangY/sumsig-admin-guide" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+      </div>
+    </aside>
+    <div class="view">
+      <header class="topbar">
+        <button class="menu-button" id="menu-button" type="button" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="breadcrumb" aria-label="当前位置"><a href="index.html">首页</a><span class="crumb-sep">/</span><span>其他</span><span class="crumb-sep">/</span><span class="crumb-current">常见问题</span></nav>
+      <div class="topbar-actions">
+        <span class="demo-badge" title="页面中所有姓名、电话、金额等均为虚构演示数据">演示数据</span>
+        <button class="search-button" id="search-open" type="button" aria-label="搜索文档">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+          <span>搜索文档</span><kbd>Ctrl K</kbd>
+        </button>
+      </div>
+      </header>
+      <div class="page-wrap">
+        <main id="content" class="content">
+          <header class="doc-head">
+            <p class="eyebrow">其他</p>
+            <h1>常见问题</h1>
+            <p class="lead">登录、数据不更新、保存失败、结算失败等常见问题的处理顺序。先按这里排查，仍解决不了再联系系统负责人。</p>
+          </header>
+          
+  <h2 id="login">登录与账号</h2>
+  <h3 id="q-role">登录后没有看到主站的九个分组</h3>
+  <p>先确认账号类型：合作商登录后进入商家中心，识货之君登录后进入只有三个页签的独立页面。这是角色决定的，不是页面坏了。需要主站权限，请让管理员创建对应账号。</p>
+  <h3 id="q-wrong">提示账号或密码错误</h3>
+  <p>核对是否有多余空格、大小写是否一致。连续输错 5 次会锁定约 15 分钟，先等锁定结束再试。忘记密码时：合作商由老板在「合作商概览」修改；识货之君由老板在「识货之君」页改密；管理员账号联系系统管理员。</p>
+  <h3 id="q-logout">刚才还能用，突然要重新登录</h3>
+  <p>登录状态约 8 小时过期。同一账号在别处重新登录后，旧会话会失效（后台同一时间只保留一个有效会话）。请确认没有同时多人共用同一账号。</p>
+
+  <h2 id="data">数据与页面</h2>
+  <h3 id="q-refresh">页面看到旧数据</h3>
+  <p>等几秒或点页面里的【刷新】；也可以再点一次左侧当前菜单强制刷新。仍然不更新时，刷新浏览器页面。刚保存操作完成后，页面会自动重拉当前页数据。</p>
+  <h3 id="q-count">订单列表的订单数和顶部卡片对不上</h3>
+  <p>卡片合计只算已付款 / 有部分付款的订单；未付款、退全款订单仍显示在列表里，但不计入卡片。退全款 / 0 元订单需要打开「录入」开关后才参与统计。这不是数据丢失。</p>
+  <h3 id="q-keep">刷新后回不到刚才的页面</h3>
+  <p>后台会把当前页面记录在地址 <code>#</code> 后面，常规刷新会回到原页。如果地址被手动改过，或换了一个浏览器，页面会回到默认的数据概览。</p>
+
+  <h2 id="products">商品</h2>
+  <h3 id="q-save">商品保存失败</h3>
+  <p>按顺序检查：① 是否选了所属分类（必填，只能选二级分类）；② 规格是否填了成本或售价；③ 有成本时是否填写了 0.1–1 的成本占比；④ 规格名是否为空。页面顶部会显示具体原因。</p>
+  <h3 id="q-missing">商品上架后在商品编辑里找不到</h3>
+  <p>确认当前筛选条件没有被过滤掉；确认商品状态是已上架。已下架商品只在「商品下架」页显示，到那里恢复上架即可。</p>
+
+  <h2 id="orders">订单</h2>
+  <h3 id="q-items">编辑订单时找不到修改商品明细的入口</h3>
+  <p>当前只有退全款订单和 0 元师傅单在「未录入」时可以改商品明细。如果弹窗显示「本单暂不可改商品明细」，就只能改收货信息或允许的费用。已录入的订单要先关闭「录入」再编辑。</p>
+  <h3 id="q-entry">哪些订单有「录入」和「正常展示」开关</h3>
+  <p>「录入」出现在退全款订单、0 元师傅单上；「正常展示」出现在 0 元免支付或退全款订单上。普通已付款订单没有这两个开关。</p>
+
+  <h2 id="payout">工长与返利</h2>
+  <h3 id="q-settle">点结算后打款失败</h3>
+  <p>先看页面给出的原因。常见原因：工长没有在小程序「收益 → 收款设置」完成实名授权或收款信息未填；商户平台接口 IP、证书等配置问题。前者让工长先完成授权再重试；后者联系系统负责人。失败不会重复出款，同一笔可以重新发起。</p>
+  <h3 id="q-amount">工长返利金额和预期不一致</h3>
+  <p>依次检查：返点时间范围、来源 / 状态筛选、顶部「返利税收规则」、来源列展开后的逐笔明细。刚发生退款的订单可以先点【退款同步】。修改过某笔金额的操作会记录在操作日志里。</p>
+  <h3 id="q-zero">工长本期税后返利为 0 元</h3>
+  <p>点【结算】会提示是否直接标记已结算。确认后不会发起转账，只改状态。线下已结清、本来不需要打款的情况，也可以勾选后使用【标记结算，不打款】。</p>
+
+  <h2 id="partner">合作商与权限</h2>
+  <h3 id="q-delete-volume">删除合作商后还能恢复吗</h3>
+  <p>不能。删除会彻底删除名下商品（含云存储图片），并清理不再使用的分类；历史订单保留。如果只是暂时不合作，建议改为停用账号。</p>
+  <h3 id="q-staff">给员工加了名单，他还是看不到员工入口</h3>
+  <p>让员工退出小程序后重新进入一次。另外确认加的是「内容与设置 → 员工管理」里的员工名单，而不是后台管理员账号；员工不会因此获得后台网页登录权限。</p>
+  <h3 id="q-keeper">识货之君看不到订单或用户</h3>
+  <p>这是账号的权限范围：识货之君只能维护商品分类、商品资料和上下架。需要其他权限请使用老板 / 运营账号或另行创建相应账号。</p>
+
+  <div class="callout is-warn"><div class="callout-title">报错时请提供这些信息</div><p>仍然无法处理时，把以下信息发给系统负责人，可以更快定位：</p>
+    <ul>
+      <li>使用的账号名和账号类型（不要发送密码）；</li>
+      <li>所在页面和操作步骤；</li>
+      <li>页面上的完整报错文字或截图；</li>
+      <li>操作发生的大致时间。</li>
+    </ul></div>
+  
+          <nav class="pager" aria-label="上下页"><a class="pager-card pager-prev" href="partner.html">
+        <small>← 上一页</small>
+        <strong>商家站</strong>
+      </a><span class="pager-card is-empty"></span></nav>
+        </main>
+        <aside class="toc" id="toc" aria-label="本页目录"></aside>
+      </div>
+      <footer class="site-footer">
+        <span>双兴供应链 · 管理后台操作手册 · 双兴供应链（SUMSIG）</span>
+        <span>截图使用虚构演示数据 · 更新于 2026 年 12 月</span>
+        <a href="https://github.com/QfangY/sumsig-admin-guide" target="_blank" rel="noopener">GitHub</a>
+      </footer>
+    </div>
+  </div>
+  <div class="nav-backdrop" id="nav-backdrop" hidden></div>
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="查看大图">
+    <button class="lightbox-close" type="button" aria-label="关闭大图">×</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+  <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="搜索文档">
+    <div class="search-panel">
+      <div class="search-head">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+        <input id="search-input" type="search" placeholder="搜索功能、操作或页面名称…" autocomplete="off" aria-label="搜索关键词">
+        <button class="search-close" id="search-close" type="button" aria-label="关闭搜索">Esc</button>
+      </div>
+      <div class="search-results" id="search-results" aria-live="polite"></div>
+      <p class="search-hint">例如：上架商品、工长返利、结算、合作商、识货之君</p>
+    </div>
+  </div>
+  <button class="to-top" id="to-top" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

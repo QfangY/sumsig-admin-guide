@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>用户管理 · 双兴供应链 · 管理后台操作手册</title>
+  <meta name="description" content="主站用户管理：用户概览、所有用户、资料用户、下单用户与注销注意。">
+  <meta name="theme-color" content="#fbf3df">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="page-users">
+  <a class="skip-link" href="#content">跳到正文</a>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="手册目录">
+      <a class="brand" href="index.html" aria-label="返回手册首页">
+        <img class="brand-logo" src="assets/logo.png" alt="" width="42" height="42">
+        <span class="brand-text"><strong>SUMSIG</strong><small>管理后台操作手册</small></span>
+      </a>
+      <nav class="sidebar-nav" aria-label="手册目录"><section class="nav-group">
+        <div class="nav-group-title">开始使用</div>
+        <nav class="nav-links" aria-label="开始使用"><a class="nav-link" href="index.html">首页</a>
+<a class="nav-link" href="start.html">快速开始</a>
+<a class="nav-link" href="login.html">登录与账号</a>
+<a class="nav-link" href="interface.html">界面说明</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">日常操作</div>
+        <nav class="nav-links" aria-label="日常操作"><a class="nav-link" href="howto-products.html">上架新商品</a>
+<a class="nav-link" href="howto-orders.html">处理订单</a>
+<a class="nav-link" href="howto-payout.html">给工长结算返利</a>
+<a class="nav-link" href="howto-partners.html">管理合作商</a>
+<a class="nav-link" href="howto-staff.html">员工与权限</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">主站模块</div>
+        <nav class="nav-links" aria-label="主站模块"><a class="nav-link" href="overview.html">数据概览</a>
+<a class="nav-link" href="partners.html">合作管理</a>
+<a class="nav-link" href="workers.html">工长管理</a>
+<a class="nav-link is-active" href="users.html" aria-current="page">用户管理</a>
+<a class="nav-link" href="groups.html">群聊管理</a>
+<a class="nav-link" href="goods.html">商品管理</a>
+<a class="nav-link" href="orders.html">订单管理</a>
+<a class="nav-link" href="oplogs.html">操作日志</a>
+<a class="nav-link" href="settings.html">内容与设置</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">其他站点</div>
+        <nav class="nav-links" aria-label="其他站点"><a class="nav-link" href="keeper.html">识货之君</a>
+<a class="nav-link" href="partner.html">商家站</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">其他</div>
+        <nav class="nav-links" aria-label="其他"><a class="nav-link" href="faq.html">常见问题</a></nav>
+      </section></nav>
+      <div class="sidebar-foot">
+        <span class="doc-version">更新于 2026 年 12 月</span>
+        <a class="sidebar-repo" href="https://github.com/QfangY/sumsig-admin-guide" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+      </div>
+    </aside>
+    <div class="view">
+      <header class="topbar">
+        <button class="menu-button" id="menu-button" type="button" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="breadcrumb" aria-label="当前位置"><a href="index.html">首页</a><span class="crumb-sep">/</span><span>主站模块</span><span class="crumb-sep">/</span><span class="crumb-current">用户管理</span></nav>
+      <div class="topbar-actions">
+        <span class="demo-badge" title="页面中所有姓名、电话、金额等均为虚构演示数据">演示数据</span>
+        <button class="search-button" id="search-open" type="button" aria-label="搜索文档">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+          <span>搜索文档</span><kbd>Ctrl K</kbd>
+        </button>
+      </div>
+      </header>
+      <div class="page-wrap">
+        <main id="content" class="content">
+          <header class="doc-head">
+            <p class="eyebrow">主站模块</p>
+            <h1>用户管理</h1>
+            <p class="lead">用户管理看的是使用小程序的人：从只登录过、没填资料的账号，到已经下单的业主，都能在这里查到。</p>
+          </header>
+          
+  <h2 id="pages">四个页面</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>页面</th><th>显示谁</th></tr></thead>
+    <tbody><tr><td>用户概览</td><td>用户总数、每日新增、资料完善与下单转化，以及四条趋势曲线</td></tr><tr><td>所有用户</td><td>全部账号，包括只登录过、没有填资料的账号；地址和订单可展开，可注销</td></tr><tr><td>资料用户</td><td>只显示填过头像、昵称、电话、城市或收货地址任一项的用户</td></tr><tr><td>下单用户</td><td>只列已付款 / 有部分付款订单的用户；可展开逐单明细</td></tr></tbody>
+  </table></div>
+  <figure class="figure">
+    <div class="shot-wrap">
+      <a class="shot-link" href="assets/images/user-overview.webp" data-zoom data-caption="用户概览页面">
+        <img src="assets/images/user-overview.webp" alt="用户概览页面" loading="lazy" width="1440" height="900">
+      </a>
+    </div>
+    <figcaption>用户概览页面：总数、新增、资料完善、下单转化和趋势曲线。</figcaption>
+  </figure>
+
+  <h2 id="all">所有用户</h2>
+  <p>「所有用户」按昵称、序列号、手机号、openid 或城市搜索。列表里可以看到身份标签、注册时间和地址 / 订单数量；点数字可以展开明细。</p>
+  <figure class="figure">
+    <div class="shot-wrap">
+      <a class="shot-link" href="assets/images/user-all.webp" data-zoom data-caption="所有用户页面">
+        <img src="assets/images/user-all.webp" alt="所有用户页面" loading="lazy" width="1440" height="900">
+      </a>
+    </div>
+    <figcaption>所有用户页面：全部账号都在这里，包括没有填过资料的用户。行末的【注销】不可恢复。</figcaption>
+  </figure>
+
+  <h2 id="tags">身份标签怎么看</h2>
+  <ul>
+    <li><strong>普通用户：</strong>登录过小程序，但还没有被工长邀请或加入其他名单。</li>
+    <li><strong>业主：</strong>被工长邀请并绑定关系的用户。</li>
+    <li><strong>工长：</strong>在工长名单里的人。</li>
+    <li><strong>员工 / 开发者：</strong>在小程序里具有员工或开发者身份的人。</li>
+  </ul>
+  <p>如果同一个用户既是工长又是业主，页面会按命中的身份显示对应标签；具体身份关系以业务实际为准。工长名单的维护在 <a href="workers.html">工长管理</a>，员工名单在 <a href="howto-staff.html">员工与权限</a>。</p>
+
+  <h2 id="profile">资料用户与下单用户</h2>
+  <ul>
+    <li><strong>资料用户：</strong>只要填过头像、昵称、本人电话、城市或收货地址任意一项，就会出现在这里。</li>
+    <li><strong>下单用户：</strong>只列有已付款 / 有部分付款订单的用户；成交额只累计已完成订单，点订单数可以展开逐单明细。</li>
+  </ul>
+
+  <h2 id="purge">注销用户：不可恢复</h2>
+  <div class="callout is-warn"><div class="callout-title">注销前先确认</div><p>【注销】会永久删除这个用户在本系统的全部数据（包括用户档、资料、地址、订单与佣金记录等），<b>不可恢复</b>。</p>
+    <p>注销前请先确认：没有未完成订单、没有待结算的返利或售后事项。只是不想再看到某个用户可以不用注销；注销是彻底清除，不是隐藏。</p></div>
+  <p>用户列表包含手机号、地址等个人信息，请只在工作用途范围内查看，不要导出后随意转发。</p>
+  
+          <nav class="pager" aria-label="上下页"><a class="pager-card pager-prev" href="workers.html">
+        <small>← 上一页</small>
+        <strong>工长管理</strong>
+      </a><a class="pager-card pager-next" href="groups.html">
+        <small>下一页 →</small>
+        <strong>群聊管理</strong>
+      </a></nav>
+        </main>
+        <aside class="toc" id="toc" aria-label="本页目录"></aside>
+      </div>
+      <footer class="site-footer">
+        <span>双兴供应链 · 管理后台操作手册 · 双兴供应链（SUMSIG）</span>
+        <span>截图使用虚构演示数据 · 更新于 2026 年 12 月</span>
+        <a href="https://github.com/QfangY/sumsig-admin-guide" target="_blank" rel="noopener">GitHub</a>
+      </footer>
+    </div>
+  </div>
+  <div class="nav-backdrop" id="nav-backdrop" hidden></div>
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="查看大图">
+    <button class="lightbox-close" type="button" aria-label="关闭大图">×</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+  <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="搜索文档">
+    <div class="search-panel">
+      <div class="search-head">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+        <input id="search-input" type="search" placeholder="搜索功能、操作或页面名称…" autocomplete="off" aria-label="搜索关键词">
+        <button class="search-close" id="search-close" type="button" aria-label="关闭搜索">Esc</button>
+      </div>
+      <div class="search-results" id="search-results" aria-live="polite"></div>
+      <p class="search-hint">例如：上架商品、工长返利、结算、合作商、识货之君</p>
+    </div>
+  </div>
+  <button class="to-top" id="to-top" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

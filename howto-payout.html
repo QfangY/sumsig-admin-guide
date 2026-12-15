@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>给工长结算返利 · 双兴供应链 · 管理后台操作手册</title>
+  <meta name="description" content="工长返利结算步骤：核对明细、税收规则、发起结算、标记已结算、打印报表。">
+  <meta name="theme-color" content="#fbf3df">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="page-howto-payout">
+  <a class="skip-link" href="#content">跳到正文</a>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="手册目录">
+      <a class="brand" href="index.html" aria-label="返回手册首页">
+        <img class="brand-logo" src="assets/logo.png" alt="" width="42" height="42">
+        <span class="brand-text"><strong>SUMSIG</strong><small>管理后台操作手册</small></span>
+      </a>
+      <nav class="sidebar-nav" aria-label="手册目录"><section class="nav-group">
+        <div class="nav-group-title">开始使用</div>
+        <nav class="nav-links" aria-label="开始使用"><a class="nav-link" href="index.html">首页</a>
+<a class="nav-link" href="start.html">快速开始</a>
+<a class="nav-link" href="login.html">登录与账号</a>
+<a class="nav-link" href="interface.html">界面说明</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">日常操作</div>
+        <nav class="nav-links" aria-label="日常操作"><a class="nav-link" href="howto-products.html">上架新商品</a>
+<a class="nav-link" href="howto-orders.html">处理订单</a>
+<a class="nav-link is-active" href="howto-payout.html" aria-current="page">给工长结算返利</a>
+<a class="nav-link" href="howto-partners.html">管理合作商</a>
+<a class="nav-link" href="howto-staff.html">员工与权限</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">主站模块</div>
+        <nav class="nav-links" aria-label="主站模块"><a class="nav-link" href="overview.html">数据概览</a>
+<a class="nav-link" href="partners.html">合作管理</a>
+<a class="nav-link" href="workers.html">工长管理</a>
+<a class="nav-link" href="users.html">用户管理</a>
+<a class="nav-link" href="groups.html">群聊管理</a>
+<a class="nav-link" href="goods.html">商品管理</a>
+<a class="nav-link" href="orders.html">订单管理</a>
+<a class="nav-link" href="oplogs.html">操作日志</a>
+<a class="nav-link" href="settings.html">内容与设置</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">其他站点</div>
+        <nav class="nav-links" aria-label="其他站点"><a class="nav-link" href="keeper.html">识货之君</a>
+<a class="nav-link" href="partner.html">商家站</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">其他</div>
+        <nav class="nav-links" aria-label="其他"><a class="nav-link" href="faq.html">常见问题</a></nav>
+      </section></nav>
+      <div class="sidebar-foot">
+        <span class="doc-version">更新于 2026 年 12 月</span>
+        <a class="sidebar-repo" href="https://github.com/QfangY/sumsig-admin-guide" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+      </div>
+    </aside>
+    <div class="view">
+      <header class="topbar">
+        <button class="menu-button" id="menu-button" type="button" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="breadcrumb" aria-label="当前位置"><a href="index.html">首页</a><span class="crumb-sep">/</span><span>日常操作</span><span class="crumb-sep">/</span><span class="crumb-current">给工长结算返利</span></nav>
+      <div class="topbar-actions">
+        <span class="demo-badge" title="页面中所有姓名、电话、金额等均为虚构演示数据">演示数据</span>
+        <button class="search-button" id="search-open" type="button" aria-label="搜索文档">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+          <span>搜索文档</span><kbd>Ctrl K</kbd>
+        </button>
+      </div>
+      </header>
+      <div class="page-wrap">
+        <main id="content" class="content">
+          <header class="doc-head">
+            <p class="eyebrow">日常操作</p>
+            <h1>给工长结算返利</h1>
+            <p class="lead">全部返利都在「工长管理 → 工长返利」。先核对每个工长的来源明细和税后金额，再用【结算】打款，或者用【标记结算，不打款】处理线下已结清的情况。</p>
+          </header>
+          
+  <h2 id="before">结算前先确认</h2>
+  <ul>
+    <li><strong>工长已完成收款准备。</strong>工长需要在小程序「收益 → 收款设置」里填写真实姓名、支付宝 / 银行卡等信息，并完成实名授权。未授权时后台发起转账会失败。</li>
+    <li><strong>返点时间和筛选条件正确。</strong>列表里一行一位工长，金额是当前筛选条件和「返点时间」范围内的汇总。默认是本月 1 日到今天；日期框清空表示不限。</li>
+    <li><strong>顶部转账信息正确。</strong>「岗位类型」「报酬说明」是微信商家转账的报备信息，由管理员维护；不是日常结算时要反复修改的内容。</li>
+  </ul>
+
+  <h2 id="review">第一步：看列表和展开来源</h2>
+  <figure class="figure">
+    <div class="shot-wrap">
+      <a class="shot-link" href="assets/images/worker-commissions.webp" data-zoom data-caption="工长返利页面">
+        <img src="assets/images/worker-commissions.webp" alt="工长返利页面" loading="lazy" width="1440" height="900">
+      </a>
+    </div>
+    <figcaption>工长返利页面。上方是转账报备和返利税收规则，下方一行一位工长；同一位工长的多笔返点汇总在一行。</figcaption>
+  </figure>
+  <figure class="figure">
+    <div class="shot-wrap">
+      <a class="shot-link" href="assets/images/worker-commissions-right.webp" data-zoom data-caption="工长返利表格右侧">
+        <img src="assets/images/worker-commissions-right.webp" alt="工长返利表格右侧" loading="lazy" width="1440" height="900">
+      </a><span class="pin" style="left:78.6%;top:51.4%" aria-hidden="true">1</span><span class="pin" style="left:83%;top:51.4%" aria-hidden="true">2</span><span class="pin" style="left:93.4%;top:51.4%" aria-hidden="true">3</span>
+    </div>
+    <figcaption>把表格横向滚到右边，可以看到总返利、税后返利、返点时间、来源、状态和【结算】。</figcaption>
+  </figure><ul class="pin-legend"><li><b>1</b><span>点「来源」里的笔数展开逐笔明细</span></li><li><b>2</b><span>状态：待打款 / 已结算</span></li><li><b>3</b><span>点【结算】发起打款</span></li></ul>
+  <p>具体顺序：</p>
+  <ol class="steps"><li>用搜索框按工长姓名、电话、序列号、城市或来源查询，或用「来源 / 状态 / 返点时间 / 排序」筛选。</li><li>核对「总返利」和「税后返利」。身份证号、银行卡号默认脱敏，需要核对时点单元格旁的【查看】显示完整值。</li><li>点「来源」列的笔数，在行下展开逐笔明细：可看到来源人、返利金额、返点时间和状态。</li><li>如某一笔金额需要调整，在展开的明细里点【修改】。修改会记入操作日志。</li><li>退款订单产生的返利，可以点工具栏的【退款同步】同步冲减。</li></ol>
+
+  <h2 id="tax">解释：返利税收规则</h2>
+  <p>「工长返利」页面顶部右侧可以设置<b>返利税收规则</b>：<b>起收税</b>金额（元）和<b>税后占比</b>（%）。</p>
+  <ul>
+    <li>规则按<b>每位工长的合计返利</b>计算一次，而不是逐笔计算：<code>税后返利 = 起征内全额 + 超出部分 × 税后占比</code>。</li>
+    <li>两个输入框都不填：不扣税，税后返利等于总返利。</li>
+    <li>只填税后占比：按总返利 × 占比计算。</li>
+    <li>只填起收税金额、不填占比：同样不扣税。</li>
+    <li>修改规则后点旁边的【保存】才会生效；页面顶部会显示当前的规则说明。</li>
+  </ul>
+  <div class="callout is-note"><div class="callout-title">这里的「税」是业务口径</div><p>该规则用于计算后台和小程序展示的「税后返利」，不是税务申报系统。具体是否涉及个税、如何代扣，请以财务实际约定为准。</p></div>
+
+  <h2 id="settle">第二步：结算打款</h2>
+  <ol class="steps"><li>在需要打款的工长行末，点【结算】。</li><li>确认弹窗里的工长、金额等信息。系统会按当前税收规则计算税后总额，必要时按微信转账限额拆成多批。</li><li>确认后发起微信商家转账。成功后该工长的待结算记录变为「已结算」。</li><li>如果本期税后返利为 0 元，页面会提示是否直接标记已结算；确认后只改状态，不发起转账。</li><li>打款失败时页面会显示原因（常见是工长未完成授权或微信商户配置问题）。处理后重新点【结算】即可；同一笔重复点击不会重复出款。</li></ol>
+  <div class="callout is-warn"><div class="callout-title">线下已结清、本来不需要转账的</div><p>先在列表左侧勾选对应的工长（可全选），再点工具栏的【标记结算，不打款】。该操作只把待结算状态改为「已结算」，<b>不发起任何转账</b>，适用于线下已经付款或金额为 0 的情况。记录仍保留在列表里可查看。</p></div>
+  <p><strong>打印报表</strong>：点【打印报表】会下载 .xlsx，内容跟随当前筛选和排序结果，包含税后规则说明以及总返利、税后返利、待结算（税后）等汇总。</p>
+
+  <div class="callout is-warn"><div class="callout-title">涉及钱的操作要二次确认</div><p>【结算】和【标记结算，不打款】都会改变返利状态：【结算】会发起真实转账；标记只改状态。请先核对工长、金额和状态标签再操作。</p></div>
+  
+          <nav class="pager" aria-label="上下页"><a class="pager-card pager-prev" href="howto-orders.html">
+        <small>← 上一页</small>
+        <strong>处理订单</strong>
+      </a><a class="pager-card pager-next" href="howto-partners.html">
+        <small>下一页 →</small>
+        <strong>管理合作商</strong>
+      </a></nav>
+        </main>
+        <aside class="toc" id="toc" aria-label="本页目录"></aside>
+      </div>
+      <footer class="site-footer">
+        <span>双兴供应链 · 管理后台操作手册 · 双兴供应链（SUMSIG）</span>
+        <span>截图使用虚构演示数据 · 更新于 2026 年 12 月</span>
+        <a href="https://github.com/QfangY/sumsig-admin-guide" target="_blank" rel="noopener">GitHub</a>
+      </footer>
+    </div>
+  </div>
+  <div class="nav-backdrop" id="nav-backdrop" hidden></div>
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="查看大图">
+    <button class="lightbox-close" type="button" aria-label="关闭大图">×</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+  <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="搜索文档">
+    <div class="search-panel">
+      <div class="search-head">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+        <input id="search-input" type="search" placeholder="搜索功能、操作或页面名称…" autocomplete="off" aria-label="搜索关键词">
+        <button class="search-close" id="search-close" type="button" aria-label="关闭搜索">Esc</button>
+      </div>
+      <div class="search-results" id="search-results" aria-live="polite"></div>
+      <p class="search-hint">例如：上架商品、工长返利、结算、合作商、识货之君</p>
+    </div>
+  </div>
+  <button class="to-top" id="to-top" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

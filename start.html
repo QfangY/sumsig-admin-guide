@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>快速开始 · 双兴供应链 · 管理后台操作手册</title>
+  <meta name="description" content="快速开始：确认账号身份、登录后台、找到需要的功能。">
+  <meta name="theme-color" content="#fbf3df">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="page-start">
+  <a class="skip-link" href="#content">跳到正文</a>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="手册目录">
+      <a class="brand" href="index.html" aria-label="返回手册首页">
+        <img class="brand-logo" src="assets/logo.png" alt="" width="42" height="42">
+        <span class="brand-text"><strong>SUMSIG</strong><small>管理后台操作手册</small></span>
+      </a>
+      <nav class="sidebar-nav" aria-label="手册目录"><section class="nav-group">
+        <div class="nav-group-title">开始使用</div>
+        <nav class="nav-links" aria-label="开始使用"><a class="nav-link" href="index.html">首页</a>
+<a class="nav-link is-active" href="start.html" aria-current="page">快速开始</a>
+<a class="nav-link" href="login.html">登录与账号</a>
+<a class="nav-link" href="interface.html">界面说明</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">日常操作</div>
+        <nav class="nav-links" aria-label="日常操作"><a class="nav-link" href="howto-products.html">上架新商品</a>
+<a class="nav-link" href="howto-orders.html">处理订单</a>
+<a class="nav-link" href="howto-payout.html">给工长结算返利</a>
+<a class="nav-link" href="howto-partners.html">管理合作商</a>
+<a class="nav-link" href="howto-staff.html">员工与权限</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">主站模块</div>
+        <nav class="nav-links" aria-label="主站模块"><a class="nav-link" href="overview.html">数据概览</a>
+<a class="nav-link" href="partners.html">合作管理</a>
+<a class="nav-link" href="workers.html">工长管理</a>
+<a class="nav-link" href="users.html">用户管理</a>
+<a class="nav-link" href="groups.html">群聊管理</a>
+<a class="nav-link" href="goods.html">商品管理</a>
+<a class="nav-link" href="orders.html">订单管理</a>
+<a class="nav-link" href="oplogs.html">操作日志</a>
+<a class="nav-link" href="settings.html">内容与设置</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">其他站点</div>
+        <nav class="nav-links" aria-label="其他站点"><a class="nav-link" href="keeper.html">识货之君</a>
+<a class="nav-link" href="partner.html">商家站</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">其他</div>
+        <nav class="nav-links" aria-label="其他"><a class="nav-link" href="faq.html">常见问题</a></nav>
+      </section></nav>
+      <div class="sidebar-foot">
+        <span class="doc-version">更新于 2026 年 12 月</span>
+        <a class="sidebar-repo" href="https://github.com/QfangY/sumsig-admin-guide" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+      </div>
+    </aside>
+    <div class="view">
+      <header class="topbar">
+        <button class="menu-button" id="menu-button" type="button" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="breadcrumb" aria-label="当前位置"><a href="index.html">首页</a><span class="crumb-sep">/</span><span>开始使用</span><span class="crumb-sep">/</span><span class="crumb-current">快速开始</span></nav>
+      <div class="topbar-actions">
+        <span class="demo-badge" title="页面中所有姓名、电话、金额等均为虚构演示数据">演示数据</span>
+        <button class="search-button" id="search-open" type="button" aria-label="搜索文档">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+          <span>搜索文档</span><kbd>Ctrl K</kbd>
+        </button>
+      </div>
+      </header>
+      <div class="page-wrap">
+        <main id="content" class="content">
+          <header class="doc-head">
+            <p class="eyebrow">开始使用</p>
+            <h1>快速开始</h1>
+            <p class="lead">先确认自己拿的是哪类账号，再按三步进入后台。真正的日常操作，按「要做什么」去对应页面查即可。</p>
+          </header>
+          
+  <h2 id="who">先确认你的身份</h2>
+  <p>后台只有一个登录入口，但登录后会按账号类型自动进入不同界面。先看下面的表：</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>你的身份</th><th>登录后进入</th><th>可以看到什么</th></tr></thead>
+    <tbody><tr><td>老板 / 运营（管理员账号）</td><td><strong>主站工作台</strong></td><td>全部经营数据、商品、合作商、工长、用户、订单、日志与设置</td></tr><tr><td>识货之君（受限运营账号）</td><td><strong>识货之君独立页</strong></td><td>只有「分类管理 / 商品编辑 / 下架管理」三个页签，没有侧边栏</td></tr><tr><td>合作商家（合作商账号）</td><td><strong>商家中心</strong></td><td>只看自己店铺的数据：数据概览、商品管理、商品下架、订单管理、账单</td></tr></tbody>
+  </table></div>
+  <p>如果登录后看到的界面和预期不一样，先核对账号类型，不要尝试用其他账号操作。</p>
+
+  <h2 id="login">三步开始</h2>
+  <ol class="steps"><li><strong>打开登录页。</strong>使用负责人发给你的后台网址。登录入口由管理员提供，请勿转发给无关人员。</li><li><strong>输入账号和密码，点【进入工作台】。</strong>管理员、合作商、识货之君都使用同一个登录页；页面会自动判断进入哪个界面。</li><li><strong>从左侧目录选功能。</strong>主站左边是九个功能分组；识货之君是页内三个页签；商家站只有自己的五个菜单。</li></ol>
+
+  <h2 id="overview">主站界面一眼看懂</h2>
+  <p>下面是一张主站「数据概览」的界面示意。左边是功能目录，右边是当前页面；顶部右侧会显示页面的数据更新时间。</p>
+  <figure class="figure">
+    <div class="shot-wrap">
+      <a class="shot-link" href="assets/images/overview.webp" data-zoom data-caption="主站数据概览界面">
+        <img src="assets/images/overview.webp" alt="主站数据概览界面" loading="lazy" width="1440" height="900">
+      </a><span class="pin" style="left:8.2%;top:15.6%" aria-hidden="true">1</span><span class="pin" style="left:8.2%;top:10.6%" aria-hidden="true">2</span><span class="pin" style="left:67.5%;top:20.5%" aria-hidden="true">3</span>
+    </div>
+    <figcaption>主站打开后默认进入「数据概览」。左侧九个分组展开后可以找到所有功能。</figcaption>
+  </figure><ul class="pin-legend"><li><b>1</b><span>左侧是分组菜单，点击分组展开</span></li><li><b>2</b><span>当前选中的菜单会高亮</span></li><li><b>3</b><span>卡片显示总量和「今日」变化</span></li></ul>
+
+  <h2 id="paths">按场景学，还是按模块查？</h2>
+  <div class="cards">
+    <a class="card" href="howto-products.html"><span class="card-icon">做</span><strong>我要做一件事</strong><p>看「日常操作」：上架商品、处理订单、结算返利、管理合作商、加员工。</p></a>
+    <a class="card" href="overview.html"><span class="card-icon">查</span><strong>我在某个页面</strong><p>看「主站模块」：按左侧九个分组，一页一页说明每个页面的用途和按钮。</p></a>
+    <a class="card" href="faq.html"><span class="card-icon">?</span><strong>我遇到一个问题</strong><p>看「常见问题」，或按 <kbd>Ctrl</kbd> + <kbd>K</kbd> 直接搜索。</p></a>
+  </div>
+
+  <div class="callout is-warn"><div class="callout-title">先记住这三件事</div><ul>
+    <li><strong>写操作会被记录。</strong>新增、修改、删除、结算、上下架等操作会进入「操作日志」，谁在什么时间改了什么都能查到。</li>
+    <li><strong>删除和注销不可恢复。</strong>删除合作商、删除商品、注销用户前，请先确认影响范围。</li>
+    <li><strong>页面上的金额默认按「元」显示和录入。</strong>系统在保存时会自动换算，不需要自己乘 100。</li>
+  </ul></div>
+  
+          <nav class="pager" aria-label="上下页"><a class="pager-card pager-prev" href="index.html">
+        <small>← 上一页</small>
+        <strong>首页</strong>
+      </a><a class="pager-card pager-next" href="login.html">
+        <small>下一页 →</small>
+        <strong>登录与账号</strong>
+      </a></nav>
+        </main>
+        <aside class="toc" id="toc" aria-label="本页目录"></aside>
+      </div>
+      <footer class="site-footer">
+        <span>双兴供应链 · 管理后台操作手册 · 双兴供应链（SUMSIG）</span>
+        <span>截图使用虚构演示数据 · 更新于 2026 年 12 月</span>
+        <a href="https://github.com/QfangY/sumsig-admin-guide" target="_blank" rel="noopener">GitHub</a>
+      </footer>
+    </div>
+  </div>
+  <div class="nav-backdrop" id="nav-backdrop" hidden></div>
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="查看大图">
+    <button class="lightbox-close" type="button" aria-label="关闭大图">×</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+  <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="搜索文档">
+    <div class="search-panel">
+      <div class="search-head">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+        <input id="search-input" type="search" placeholder="搜索功能、操作或页面名称…" autocomplete="off" aria-label="搜索关键词">
+        <button class="search-close" id="search-close" type="button" aria-label="关闭搜索">Esc</button>
+      </div>
+      <div class="search-results" id="search-results" aria-live="polite"></div>
+      <p class="search-hint">例如：上架商品、工长返利、结算、合作商、识货之君</p>
+    </div>
+  </div>
+  <button class="to-top" id="to-top" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>识货之君 · 双兴供应链 · 管理后台操作手册</title>
+  <meta name="description" content="识货之君：受限运营账号的登录、商品维护、下架管理和账号控制。">
+  <meta name="theme-color" content="#fbf3df">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="page-keeper">
+  <a class="skip-link" href="#content">跳到正文</a>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="手册目录">
+      <a class="brand" href="index.html" aria-label="返回手册首页">
+        <img class="brand-logo" src="assets/logo.png" alt="" width="42" height="42">
+        <span class="brand-text"><strong>SUMSIG</strong><small>管理后台操作手册</small></span>
+      </a>
+      <nav class="sidebar-nav" aria-label="手册目录"><section class="nav-group">
+        <div class="nav-group-title">开始使用</div>
+        <nav class="nav-links" aria-label="开始使用"><a class="nav-link" href="index.html">首页</a>
+<a class="nav-link" href="start.html">快速开始</a>
+<a class="nav-link" href="login.html">登录与账号</a>
+<a class="nav-link" href="interface.html">界面说明</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">日常操作</div>
+        <nav class="nav-links" aria-label="日常操作"><a class="nav-link" href="howto-products.html">上架新商品</a>
+<a class="nav-link" href="howto-orders.html">处理订单</a>
+<a class="nav-link" href="howto-payout.html">给工长结算返利</a>
+<a class="nav-link" href="howto-partners.html">管理合作商</a>
+<a class="nav-link" href="howto-staff.html">员工与权限</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">主站模块</div>
+        <nav class="nav-links" aria-label="主站模块"><a class="nav-link" href="overview.html">数据概览</a>
+<a class="nav-link" href="partners.html">合作管理</a>
+<a class="nav-link" href="workers.html">工长管理</a>
+<a class="nav-link" href="users.html">用户管理</a>
+<a class="nav-link" href="groups.html">群聊管理</a>
+<a class="nav-link" href="goods.html">商品管理</a>
+<a class="nav-link" href="orders.html">订单管理</a>
+<a class="nav-link" href="oplogs.html">操作日志</a>
+<a class="nav-link" href="settings.html">内容与设置</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">其他站点</div>
+        <nav class="nav-links" aria-label="其他站点"><a class="nav-link is-active" href="keeper.html" aria-current="page">识货之君</a>
+<a class="nav-link" href="partner.html">商家站</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">其他</div>
+        <nav class="nav-links" aria-label="其他"><a class="nav-link" href="faq.html">常见问题</a></nav>
+      </section></nav>
+      <div class="sidebar-foot">
+        <span class="doc-version">更新于 2026 年 12 月</span>
+        <a class="sidebar-repo" href="https://github.com/QfangY/sumsig-admin-guide" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+      </div>
+    </aside>
+    <div class="view">
+      <header class="topbar">
+        <button class="menu-button" id="menu-button" type="button" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="breadcrumb" aria-label="当前位置"><a href="index.html">首页</a><span class="crumb-sep">/</span><span>其他站点</span><span class="crumb-sep">/</span><span class="crumb-current">识货之君</span></nav>
+      <div class="topbar-actions">
+        <span class="demo-badge" title="页面中所有姓名、电话、金额等均为虚构演示数据">演示数据</span>
+        <button class="search-button" id="search-open" type="button" aria-label="搜索文档">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+          <span>搜索文档</span><kbd>Ctrl K</kbd>
+        </button>
+      </div>
+      </header>
+      <div class="page-wrap">
+        <main id="content" class="content">
+          <header class="doc-head">
+            <p class="eyebrow">识货之君</p>
+            <h1>识货之君</h1>
+            <p class="lead">识货之君是一个只能维护商品的受限账号：登录后没有侧边栏，只有「分类管理 / 商品编辑 / 下架管理」三个页签。账号由主站管理员创建和维护。</p>
+          </header>
+          
+  <h2 id="login">登录后看到什么</h2>
+  <p>识货之君使用与主站同一个后台登录页，输入账号密码后进入独立的「商品管理」页面。页面右上角显示账号名和【退出登录】，左侧没有功能目录。</p>
+  <p>页内三个页签：</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>页签</th><th>用途</th></tr></thead>
+    <tbody><tr><td>分类管理</td><td>维护一级 / 二级分类与商品分类关系</td></tr><tr><td>商品编辑</td><td>新增、编辑、导入、批量维护商品资料</td></tr><tr><td>下架管理</td><td>只看已下架商品，恢复上架</td></tr></tbody>
+  </table></div>
+
+  <h2 id="categories">分类管理</h2>
+  <figure class="figure">
+    <div class="shot-wrap">
+      <a class="shot-link" href="assets/images/keeper-categories.webp" data-zoom data-caption="识货之君分类管理页签">
+        <img src="assets/images/keeper-categories.webp" alt="识货之君分类管理页签" loading="lazy" width="1440" height="900">
+      </a>
+    </div>
+    <figcaption>识货之君的分类管理页签：与主站的分类管理能力一致，只是没有左侧目录。</figcaption>
+  </figure>
+
+  <h2 id="products">商品编辑</h2>
+  <p>商品编辑页签与主站的商品编辑使用同一套表单和列表：新增商品、导入表格上架、修改成本占比 / 库存 / 分类 / 供应 / 返点 / 贡献、一键排序、下载表单、下架所选和删除所选都可用。</p>
+  <figure class="figure">
+    <div class="shot-wrap">
+      <a class="shot-link" href="assets/images/keeper-products.webp" data-zoom data-caption="识货之君商品编辑页签">
+        <img src="assets/images/keeper-products.webp" alt="识货之君商品编辑页签" loading="lazy" width="1440" height="900">
+      </a>
+    </div>
+    <figcaption>识货之君的商品编辑页签：顶部是三个页签，主体是商品列表。</figcaption>
+  </figure>
+  <p>字段含义和上架步骤与主站的 <a href="howto-products.html">上架新商品</a> 完全相同。保存前同样需要确认：所属分类必填、有成本时必须填写成本占比、规格至少有一条可定价。</p>
+
+  <h2 id="offsale">下架管理</h2>
+  <p>只列出已下架商品。勾选后可批量【恢复上架】，也可以逐行恢复。恢复只改上架状态，不改价格、库存和规格。</p>
+  <figure class="figure">
+    <div class="shot-wrap">
+      <a class="shot-link" href="assets/images/keeper-offsale.webp" data-zoom data-caption="识货之君下架管理页签">
+        <img src="assets/images/keeper-offsale.webp" alt="识货之君下架管理页签" loading="lazy" width="1440" height="900">
+      </a>
+    </div>
+    <figcaption>识货之君的下架管理页签：只显示已下架商品。</figcaption>
+  </figure>
+
+  <h2 id="boundary">能做什么，不能做什么</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>可以</th><th>不可以</th></tr></thead>
+    <tbody><tr><td>维护全平台商品资料与分类</td><td>查看订单、用户、合作商、群聊</td></tr><tr><td>上传商品图片、使用 AI 补充简介 / 用量</td><td>修改设置、返利结算、打款</td></tr><tr><td>查看已下架商品并恢复上架</td><td>查看操作日志、员工名单等管理页面</td></tr><tr><td>新增 / 维护相关分类</td><td>进入主站菜单或商家站</td></tr></tbody>
+  </table></div>
+  <p>这些限制是账号角色决定的，不是页面出错。如果识货之君需要查看订单或其他数据，应由管理员另行提供对应权限的账号，不能通过修改链接或直接输入其他页面的网址绕过。</p>
+
+  <h2 id="audit">操作会被记录</h2>
+  <p>识货之君的写操作会照常进入主站的「操作日志」，操作人会以「识货之君：账号名」的形式显示，方便老板审计。</p>
+
+  <h2 id="manage">账号由主站管理员维护</h2>
+  <p>新增、查看密码、改密、停用、删除识货之君账号的操作在主站「商品管理 → 识货之君」。用户名和密码可以是任意字符，长度不限；密码在账号管理页以明文显示，可随时修改。</p>
+  <figure class="figure">
+    <div class="shot-wrap">
+      <a class="shot-link" href="assets/images/keepers.webp" data-zoom data-caption="主站识货之君账号管理">
+        <img src="assets/images/keepers.webp" alt="主站识货之君账号管理" loading="lazy" width="1440" height="900">
+      </a>
+    </div>
+    <figcaption>主站「商品管理 → 识货之君」：新增账号，以及改密、停用、删除。</figcaption>
+  </figure>
+  <div class="callout is-warn"><div class="callout-title">账号停用后</div><p>停用或删除账号后，该识货之君无法再登录，已经登录的会话也会失效。账号密码请只发给本人，不要共用。</p></div>
+  
+          <nav class="pager" aria-label="上下页"><a class="pager-card pager-prev" href="settings.html">
+        <small>← 上一页</small>
+        <strong>内容与设置</strong>
+      </a><a class="pager-card pager-next" href="partner.html">
+        <small>下一页 →</small>
+        <strong>商家站</strong>
+      </a></nav>
+        </main>
+        <aside class="toc" id="toc" aria-label="本页目录"></aside>
+      </div>
+      <footer class="site-footer">
+        <span>双兴供应链 · 管理后台操作手册 · 双兴供应链（SUMSIG）</span>
+        <span>截图使用虚构演示数据 · 更新于 2026 年 12 月</span>
+        <a href="https://github.com/QfangY/sumsig-admin-guide" target="_blank" rel="noopener">GitHub</a>
+      </footer>
+    </div>
+  </div>
+  <div class="nav-backdrop" id="nav-backdrop" hidden></div>
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="查看大图">
+    <button class="lightbox-close" type="button" aria-label="关闭大图">×</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+  <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="搜索文档">
+    <div class="search-panel">
+      <div class="search-head">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+        <input id="search-input" type="search" placeholder="搜索功能、操作或页面名称…" autocomplete="off" aria-label="搜索关键词">
+        <button class="search-close" id="search-close" type="button" aria-label="关闭搜索">Esc</button>
+      </div>
+      <div class="search-results" id="search-results" aria-live="polite"></div>
+      <p class="search-hint">例如：上架商品、工长返利、结算、合作商、识货之君</p>
+    </div>
+  </div>
+  <button class="to-top" id="to-top" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>
