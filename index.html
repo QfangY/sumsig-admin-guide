@@ -5,7 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>双兴供应链 · 管理后台操作手册 · 双兴供应链 · 管理后台操作手册</title>
   <meta name="description" content="双兴供应链管理后台官方操作手册：主站工作台、识货之君、商家站的操作步骤与界面截图。">
-  <meta name="theme-color" content="#fbf3df">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff">
+  <script>
+    (function () {
+      try {
+        var key = 'sumsig-doc-theme';
+        var saved = localStorage.getItem(key);
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+      } catch (error) { /* 浏览器禁用本地存储时按浅色显示 */ }
+    })();
+  </script>
   <link rel="icon" href="assets/logo.png">
   <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -70,6 +81,10 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
           <span>搜索文档</span><kbd>Ctrl K</kbd>
         </button>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换到深色主题" title="切换到深色主题">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 7 7 0 1 0 20 15.5z"></path></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>
+        </button>
       </div>
       </header>
       <div class="page-wrap is-home">
@@ -87,7 +102,6 @@
       </div>
     </div>
     <div class="hero-shot">
-      <span class="hero-sticker">截图示意</span>
       <div class="shot-wrap">
         <a class="shot-link" href="assets/images/overview.webp" data-zoom data-caption="主站「数据概览」界面示意（演示数据）">
           <img src="assets/images/overview.webp" alt="主站数据概览界面示意" width="1440" height="900">
@@ -144,7 +158,7 @@
   <section class="home-section">
     <h2>按模块查操作</h2>
     <p>已经知道在哪个菜单，只想确认某个页面怎么用？按主站左侧的九个分组来查。</p>
-    <div class="cards"><a class="card" href="overview.html"><span class="card-icon">总</span><strong>数据概览</strong><p>八项核心指标、每日新增趋势和台账下载。</p></a><a class="card" href="partners.html"><span class="card-icon">合</span><strong>合作管理</strong><p>合作商概览、产品、订单与账单。</p></a><a class="card" href="workers.html"><span class="card-icon">长</span><strong>工长管理</strong><p>工长代理、业主、订单、评分、返利与审核管理。</p></a><a class="card" href="users.html"><span class="card-icon">人</span><strong>用户管理</strong><p>用户概览、所有用户、资料用户、下单用户。</p></a><a class="card" href="groups.html"><span class="card-icon">群</span><strong>群聊管理</strong><p>群聊概览与只读聊天记录查看。</p></a><a class="card" href="goods.html"><span class="card-icon">品</span><strong>商品管理</strong><p>商品概览、商品编辑、商品下架、识货之君账号。</p></a><a class="card" href="orders.html"><span class="card-icon">单</span><strong>订单管理</strong><p>订单概览、全部订单、录入与「正常展示」开关。</p></a><a class="card" href="oplogs.html"><span class="card-icon">志</span><strong>操作日志</strong><p>谁在什么时间改了什么，按动作和日期查。</p></a><a class="card" href="settings.html"><span class="card-icon">设</span><strong>内容与设置</strong><p>轮播图、方案制定、双平台数据、支付与员工。</p></a></div>
+    <div class="cards"><a class="card" href="overview.html"><strong>数据概览</strong><p>八项核心指标、每日新增趋势和台账下载。</p></a><a class="card" href="partners.html"><strong>合作管理</strong><p>合作商概览、产品、订单与账单。</p></a><a class="card" href="workers.html"><strong>工长管理</strong><p>工长代理、业主、订单、评分、返利与审核管理。</p></a><a class="card" href="users.html"><strong>用户管理</strong><p>用户概览、所有用户、资料用户、下单用户。</p></a><a class="card" href="groups.html"><strong>群聊管理</strong><p>群聊概览与只读聊天记录查看。</p></a><a class="card" href="goods.html"><strong>商品管理</strong><p>商品概览、商品编辑、商品下架、识货之君账号。</p></a><a class="card" href="orders.html"><strong>订单管理</strong><p>订单概览、全部订单、录入与「正常展示」开关。</p></a><a class="card" href="oplogs.html"><strong>操作日志</strong><p>谁在什么时间改了什么，按动作和日期查。</p></a><a class="card" href="settings.html"><strong>内容与设置</strong><p>轮播图、方案制定、双平台数据、支付与员工。</p></a></div>
   </section>
 
   <div class="callout is-note"><div class="callout-title">关于本手册的截图</div><p>为了让示例更容易看懂，页面中的所有姓名、手机号、地址、金额、商品、账号等均为虚构的<b>演示数据</b>，不代表任何真实客户或真实经营数据。实际界面以登录后的版本为准；不同账号看到的数据范围也不同。</p></div>

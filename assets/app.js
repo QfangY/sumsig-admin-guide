@@ -3,6 +3,41 @@
   const $ = id => document.getElementById(id);
   const body = document.body;
 
+  /* ---------------- 白昼 / 暗夜主题 ---------------- */
+  const THEME_KEY = 'sumsig-doc-theme';
+  const root = document.documentElement;
+  const themeButton = $('theme-toggle');
+  const themeMedia = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function currentTheme() {
+    return root.dataset.theme === 'dark' ? 'dark' : 'light';
+  }
+  function syncThemeButton() {
+    const dark = currentTheme() === 'dark';
+    const label = dark ? '切换到浅色主题' : '切换到深色主题';
+    if (themeButton) {
+      themeButton.setAttribute('aria-label', label);
+      themeButton.setAttribute('title', label);
+      themeButton.setAttribute('aria-pressed', String(dark));
+    }
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#0b1220' : '#ffffff');
+  }
+  function applyTheme(theme, persist) {
+    root.dataset.theme = theme === 'dark' ? 'dark' : 'light';
+    if (persist) {
+      try { localStorage.setItem(THEME_KEY, root.dataset.theme); } catch (_) { /* 存储禁用时仅本次生效 */ }
+    }
+    syncThemeButton();
+  }
+  if (!root.dataset.theme) root.dataset.theme = themeMedia && themeMedia.matches ? 'dark' : 'light';
+  themeButton?.addEventListener('click', () => applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true));
+  themeMedia?.addEventListener?.('change', event => {
+    let saved = null;
+    try { saved = localStorage.getItem(THEME_KEY); } catch (_) { /* 忽略 */ }
+    if (!saved) applyTheme(event.matches ? 'dark' : 'light', false);
+  });
+  syncThemeButton();
+
   /* ---------------- 移动端目录 ---------------- */
   const sidebar = $('sidebar');
   const menuButton = $('menu-button');

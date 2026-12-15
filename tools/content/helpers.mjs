@@ -26,5 +26,5 @@ export const table = (headers, rows) => `<div class="table-wrap"><table>
     <tbody>${rows.map(row => `<tr>${row.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody>
   </table></div>`;
 
-export const cards = items => `<div class="cards">${items.map(([title, text, href, icon = '→']) =>
-  `<a class="card" href="${href}"><span class="card-icon">${icon}</span><strong>${title}</strong><p>${text}</p></a>`).join('')}</div>`;
+export const cards = items => `<div class="cards">${items.map(([title, text, href]) =>
+  `<a class="card" href="${href}"><strong>${title}</strong><p>${text}</p></a>`).join('')}</div>`;

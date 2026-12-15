@@ -19,7 +19,6 @@ const index = {
       </div>
     </div>
     <div class="hero-shot">
-      <span class="hero-sticker">截图示意</span>
       <div class="shot-wrap">
         <a class="shot-link" href="assets/images/overview.webp" data-zoom data-caption="主站「数据概览」界面示意（演示数据）">
           <img src="assets/images/overview.webp" alt="主站数据概览界面示意" width="1440" height="900">
