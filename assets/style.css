@@ -95,6 +95,8 @@ code{padding:1px 5px;border:1px solid var(--code-border);border-radius:4px;backg
 .content kbd{padding:1px 5px;border:1px solid var(--border);border-radius:4px;background:var(--bg-soft);color:var(--text-soft);font:inherit;font-size:.82em}
 /* ---------------- 截图与标注 ---------------- */
 .figure{margin:22px 0 24px}
+.figure.is-narrow{max-width:620px;margin-left:auto;margin-right:auto}
+.figure.is-medium{max-width:820px;margin-left:auto;margin-right:auto}
 .shot-wrap{position:relative;overflow:hidden;border:1px solid var(--border);border-radius:10px;background:#fff}
 .shot-link{display:block;cursor:zoom-in}
 .shot-link img{display:block;width:100%;height:auto}

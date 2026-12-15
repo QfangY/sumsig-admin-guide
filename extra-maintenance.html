@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>网站管理员的添加与网站更新 · 双兴供应链 · 管理后台操作手册</title>
+  <meta name="description" content="额外内容：网站管理员的添加（云开发数据库 admin 集合）与网站更新（静态网站托管上传文件夹）的操作说明和示意图。">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff">
+  <script>
+    (function () {
+      try {
+        var key = 'sumsig-doc-theme';
+        var saved = localStorage.getItem(key);
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+      } catch (error) { /* 浏览器禁用本地存储时按浅色显示 */ }
+    })();
+  </script>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="assets/style.css?v=7304d1c7">
+</head>
+<body class="page-extra-maintenance">
+  <a class="skip-link" href="#content">跳到正文</a>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="手册目录">
+      <a class="brand" href="index.html" aria-label="返回手册首页">
+        <img class="brand-logo" src="assets/logo.png" alt="" width="42" height="42">
+        <span class="brand-text"><strong>SUMSIG</strong><small>管理后台操作手册</small></span>
+      </a>
+      <nav class="sidebar-nav" aria-label="手册目录"><section class="nav-group">
+        <div class="nav-group-title">开始使用</div>
+        <nav class="nav-links" aria-label="开始使用"><a class="nav-link" href="index.html">首页</a>
+<a class="nav-link" href="start.html">快速开始</a>
+<a class="nav-link" href="login.html">登录与账号</a>
+<a class="nav-link" href="interface.html">界面说明</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">日常操作</div>
+        <nav class="nav-links" aria-label="日常操作"><a class="nav-link" href="howto-products.html">上架新商品</a>
+<a class="nav-link" href="howto-orders.html">处理订单</a>
+<a class="nav-link" href="howto-payout.html">给工长结算返利</a>
+<a class="nav-link" href="howto-partners.html">管理合作商</a>
+<a class="nav-link" href="howto-staff.html">员工与权限</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">主站模块</div>
+        <nav class="nav-links" aria-label="主站模块"><a class="nav-link" href="overview.html">数据概览</a>
+<a class="nav-link" href="partners.html">合作管理</a>
+<a class="nav-link" href="workers.html">工长管理</a>
+<a class="nav-link" href="users.html">用户管理</a>
+<a class="nav-link" href="groups.html">群聊管理</a>
+<a class="nav-link" href="goods.html">商品管理</a>
+<a class="nav-link" href="orders.html">订单管理</a>
+<a class="nav-link" href="oplogs.html">操作日志</a>
+<a class="nav-link" href="settings.html">内容与设置</a>
+<a class="nav-link" href="planning.html">方案制定</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">其他站点</div>
+        <nav class="nav-links" aria-label="其他站点"><a class="nav-link" href="keeper.html">识货之君</a>
+<a class="nav-link" href="partner.html">商家站</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">其他</div>
+        <nav class="nav-links" aria-label="其他"><a class="nav-link" href="faq.html">常见问题</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">小程序 · 员工端</div>
+        <nav class="nav-links" aria-label="小程序 · 员工端"><a class="nav-link" href="mini-overview.html">员工端总览</a>
+<a class="nav-link" href="mini-profile.html">个人资料与收货地址</a>
+<a class="nav-link" href="mini-plan.html">填表与方案</a>
+<a class="nav-link" href="mini-general.html">选购与我的订单</a>
+<a class="nav-link" href="mini-workbench.html">工作台</a>
+<a class="nav-link" href="mini-orders.html">订单管理</a>
+<a class="nav-link" href="mini-order-detail.html">订单详情</a>
+<a class="nav-link" href="mini-messages.html">消息</a>
+<a class="nav-link" href="mini-chat.html">会话页</a>
+<a class="nav-link" href="mini-groups.html">建群与群设置</a>
+<a class="nav-link" href="mini-review.html">申请审核</a>
+<a class="nav-link" href="mini-works.html">双兴风采</a>
+<a class="nav-link" href="mini-worksheet.html">施工单</a></nav>
+      </section>
+<section class="nav-group">
+        <div class="nav-group-title">额外内容</div>
+        <nav class="nav-links" aria-label="额外内容"><a class="nav-link is-active" href="extra-maintenance.html" aria-current="page">网站管理员与网站更新</a>
+<a class="nav-link" href="logic-map.html">逻辑导图</a></nav>
+      </section></nav>
+      <div class="sidebar-foot">
+        <span class="doc-version">更新于 2026 年 12 月</span>
+        <a class="sidebar-repo" href="https://github.com/QfangY/sumsig-admin-guide" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+      </div>
+    </aside>
+    <div class="view">
+      <header class="topbar">
+        <button class="menu-button" id="menu-button" type="button" aria-label="打开目录" aria-controls="sidebar" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="breadcrumb" aria-label="当前位置"><a href="index.html">首页</a><span class="crumb-sep">/</span><span>额外内容</span><span class="crumb-sep">/</span><span class="crumb-current">网站管理员的添加与网站更新</span></nav>
+      <div class="topbar-actions">
+        <span class="demo-badge" title="本页为系统维护操作说明，配图为示意图，不是演示数据">维护说明</span>
+        <button class="search-button" id="search-open" type="button" aria-label="搜索文档">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+          <span>搜索文档</span><kbd>Ctrl K</kbd>
+        </button>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换到深色主题" title="切换到深色主题">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 7 7 0 1 0 20 15.5z"></path></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>
+        </button>
+      </div>
+      </header>
+      <div class="page-wrap">
+        <main id="content" class="content">
+          <header class="doc-head">
+            <p class="eyebrow">额外内容</p>
+            <h1>网站管理员的添加与网站更新</h1>
+            <p class="lead">这里整理《双兴供应链后台管理网站使用指南》的「额外内容」第 1、2 点：在云开发控制台添加网站管理员账号，以及上传更新后台管理网站。这里的「网站」指后台管理网站，不是当前这本操作手册。</p>
+          </header>
+          
+  <div class="callout is-warn"><div class="callout-title">维护人员操作，先确认环境和权限</div><p>本页的两步都需要登录腾讯云开发控制台，<strong>不是</strong>普通后台页面里的按钮。普通管理员、合作商、员工不要自行操作，也不要改动已有管理员账号。后台登录网址、账号和密码属于内部信息，不在公开手册中列出；需要账号时按内部流程联系系统负责人，并注意防范弱密码。腾讯云控制台的按钮位置可能随版本更新，以实际界面为准。</p></div>
+  <p>第 1、2 点在原指南里用作演示；第 3–6 点的全部图片已整理在 <a href="logic-map.html">逻辑导图</a>。</p>
+
+  <h2 id="admin-add">1、网站管理员的添加</h2>
+  <p>网站管理员是用「账号 + 密码」登录管理后台的账号，数据存放在云开发数据库的 <code>admin</code> 集合中。它和本手册里的合作商账号、识货之君账号、小程序员工不是同一类身份。</p>
+  <figure class="figure">
+    <div class="shot-wrap">
+      <a class="shot-link" href="assets/images/extra-admin-flow.webp" data-zoom data-caption="添加网站管理员操作示意图">
+        <img src="assets/images/extra-admin-flow.webp" alt="添加网站管理员操作示意图" loading="lazy" width="1440" height="900">
+      </a>
+    </div>
+    <figcaption>示意图｜网站管理员的添加：数据库 admin 集合、添加字段、登录测试与首次登录后的密码处理。</figcaption>
+  </figure>
+  <ol class="steps"><li>用有云开发控制台权限的账号登录，进入「双兴供应链」后台对应的云开发环境。</li><li>左侧进入【数据库】，找到并打开集合 <code>admin</code>。</li><li>添加一条记录，或选中一条用于新增的空白记录；在记录中添加 <code>username</code> 和 <code>password</code> 两个字段，类型都选 <code>string</code>。分别填写登录账号和临时密码，保存。</li><li>打开后台登录页，用刚才填写的账号和密码登录。能正常进入后台，说明账号创建成功。</li><li>首次登录成功后，如果密码长度达到 12 位，系统会自动把明文 <code>password</code> 升级为 <code>passwordHash</code>，并清空 <code>password</code>；页面凭据从此按哈希验证。</li></ol>
+  <div class="table-wrap"><table>
+    <thead><tr><th>字段</th><th>填写什么</th><th>说明</th></tr></thead>
+    <tbody><tr><td>username</td><td>后台登录账号</td><td>必填；3–32 位小写字母、数字、点、下划线或短横线，首位为字母或数字；不要与已有账号重复</td></tr><tr><td>password</td><td>临时密码</td><td>必填；建议至少 12 位；登录前它会留在数据库里，首次登录成功后符合长度规则会自动清空并升级</td></tr><tr><td>enabled</td><td>启用状态</td><td>可不填，默认启用；只有明确写入 <code>false</code> 才会停用</td></tr><tr><td>记录</td><td>新增或空白占位记录</td><td>不要在已有管理员记录上乱改字段；确认选中的是要新增的那条记录</td></tr></tbody>
+  </table></div>
+  <div class="callout is-note"><div class="callout-title">先测试，再交给使用人</div><p>创建完成后先用新账号登录一次验证。如果登录失败，检查：账号拼写、是否与已有账号重复、记录是否保存、<code>enabled</code> 是否被设为 <code>false</code>。连续输错 5 次会锁定 15 分钟，请等待解锁后再试。不要把密码明文留在聊天记录、表格或截图里。</p></div>
+  <div class="callout is-note"><div class="callout-title">不要和识货之君混用</div><p>普通网站管理员不需要把 <code>role</code> 写成 <code>keeper</code>。识货之君是独立的商品编辑账号，按本手册「商品管理 → 识货之君」的流程维护。</p></div>
+
+  <h2 id="site-update">2、更新网站</h2>
+  <p>「更新网站」是把改好的静态网页文件上传到云开发【静态网站托管】的对应文件夹。它只更新网页文件，不会同时更新云函数、数据库或小程序端代码。</p>
+  <figure class="figure">
+    <div class="shot-wrap">
+      <a class="shot-link" href="assets/images/extra-update-flow.webp" data-zoom data-caption="更新网站操作示意图">
+        <img src="assets/images/extra-update-flow.webp" alt="更新网站操作示意图" loading="lazy" width="1440" height="900">
+      </a>
+    </div>
+    <figcaption>示意图｜更新网站：选择本地网站文件夹，在静态网站托管的根目录上传文件夹并覆盖同名文件。</figcaption>
+  </figure>
+  <ol class="steps"><li>先在本地更新网站文件，确认要上传的是网站文件夹（本指南示例为 <code>admin</code>）。不要把整个项目根目录上传。</li><li>登录云开发控制台，选择对应环境；左侧进入【扩展能力】→【静态网站托管】→【文件管理】。</li><li>确认当前目录是根目录 <code>/</code>（文件列表里能看到 <code>admin</code>、<code>cloud-admin</code> 等文件夹），点【上传文件夹】。</li><li>选择本地网站文件夹（本示例选择 <code>admin</code>）；在上传确认弹窗中核对文件夹路径为 <code>/admin</code>，勾选「覆盖同路径文件」，点【确定】。</li><li>等待上传完成，点【刷新】查看文件列表；重新打开后台登录页并登录验证。如果页面仍是旧内容，可以强制刷新一次浏览器缓存。</li></ol>
+  <div class="table-wrap"><table>
+    <thead><tr><th>项目</th><th>怎么选</th></tr></thead>
+    <tbody><tr><td>上传方式</td><td>用【上传文件夹】，不要只上传零散文件；这样能保持目录结构和子目录</td></tr><tr><td>目标路径</td><td>弹窗里的文件夹应为 <code>/admin</code>；不要上传成 <code>/admin/admin</code></td></tr><tr><td>覆盖同路径文件</td><td>必须勾选；不勾选时同名文件会被跳过，页面不会更新</td></tr><tr><td>包括 . 开头的文件</td><td>一般不用勾；只有确实需要上传点文件时再勾</td></tr><tr><td>不要动的文件夹</td><td>例如 <code>cloud-admin</code> 等其他目录，不要在本次操作里误删或覆盖</td></tr></tbody>
+  </table></div>
+  <div class="callout is-note"><div class="callout-title">只上传网站文件</div><p>不要把 <code>.git</code>、<code>cloudfunctions</code> 等目录上传到静态托管。网页文件更新后，如果本次还改了云函数，需要按云函数的发布流程单独部署；数据库配置也要另外检查。</p></div>
+  <div class="callout is-note"><div class="callout-title">先测试环境，再动正式环境</div><p>上传前确认当前环境选对了。条件允许时先在测试环境验证一遍，再到正式环境重复同样步骤；上传完成后再登录页面确认。</p></div>
+  <p>剩余的第 3–6 点图片，见 <a href="logic-map.html">逻辑导图</a>。</p>
+  
+          <nav class="pager" aria-label="上下页"><a class="pager-card pager-prev" href="mini-worksheet.html">
+        <small>← 上一页</small>
+        <strong>施工单</strong>
+      </a><a class="pager-card pager-next" href="logic-map.html">
+        <small>下一页 →</small>
+        <strong>逻辑导图</strong>
+      </a></nav>
+        </main>
+        <aside class="toc" id="toc" aria-label="本页目录"></aside>
+      </div>
+      <footer class="site-footer">
+        <span>双兴供应链 · 管理后台操作手册 · 双兴供应链（SUMSIG）</span>
+        <span>除特别注明外，截图使用虚构演示数据 · 更新于 2026 年 12 月</span>
+        <a href="https://github.com/QfangY/sumsig-admin-guide" target="_blank" rel="noopener">GitHub</a>
+      </footer>
+    </div>
+  </div>
+  <div class="nav-backdrop" id="nav-backdrop" hidden></div>
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="查看大图">
+    <button class="lightbox-close" type="button" aria-label="关闭大图">×</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+  <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="搜索文档">
+    <div class="search-panel">
+      <div class="search-head">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+        <input id="search-input" type="search" placeholder="搜索功能、操作或页面名称…" autocomplete="off" aria-label="搜索关键词">
+        <button class="search-close" id="search-close" type="button" aria-label="关闭搜索">Esc</button>
+      </div>
+      <div class="search-results" id="search-results" aria-live="polite"></div>
+      <p class="search-hint">例如：上架商品、工长返利、结算、合作商、识货之君</p>
+    </div>
+  </div>
+  <button class="to-top" id="to-top" type="button" aria-label="回到顶部">↑</button>
+  <script src="assets/app.js?v=5f960efe" defer></script>
+</body>
+</html>

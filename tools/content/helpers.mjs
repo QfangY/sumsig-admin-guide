@@ -1,11 +1,11 @@
 // 文档内容里反复使用的 HTML 小部件。
-export const figure = (name, alt, caption, { pins = [], legend = [] } = {}) => {
+export const figure = (name, alt, caption, { pins = [], legend = [], className = '' } = {}) => {
   const pinHtml = pins.map(([number, left, top]) =>
     `<span class="pin" style="left:${left}%;top:${top}%" aria-hidden="true">${number}</span>`).join('');
   const legendHtml = legend.length
     ? `<ul class="pin-legend">${legend.map((text, index) => `<li><b>${index + 1}</b><span>${text}</span></li>`).join('')}</ul>`
     : '';
-  return `<figure class="figure">
+  return `<figure class="figure${className ? ` ${className}` : ''}">
     <div class="shot-wrap">
       <a class="shot-link" href="assets/images/${name}.webp" data-zoom data-caption="${alt}">
         <img src="assets/images/${name}.webp" alt="${alt}" loading="lazy" width="1440" height="900">

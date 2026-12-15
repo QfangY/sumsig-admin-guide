@@ -56,7 +56,7 @@ function topbar(page, group) {
       </button>
       <nav class="breadcrumb" aria-label="当前位置">${crumbs}</nav>
       <div class="topbar-actions">
-        <span class="demo-badge" title="页面中所有姓名、电话、金额等均为虚构演示数据">演示数据</span>
+        <span class="demo-badge" title="${escapeHtml(page.badgeTitle || '页面中所有姓名、电话、金额等均为虚构演示数据')}">${escapeHtml(page.badge || '演示数据')}</span>
         <button class="search-button" id="search-open" type="button" aria-label="搜索文档">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
           <span>搜索文档</span><kbd>Ctrl K</kbd>
@@ -135,7 +135,7 @@ function renderPage(page) {
       </div>
       <footer class="site-footer">
         <span>${escapeHtml(site.name)} · ${escapeHtml(site.company)}</span>
-        <span>截图使用虚构演示数据 · 更新于 ${escapeHtml(site.updatedAt)}</span>
+        <span>除特别注明外，截图使用虚构演示数据 · 更新于 ${escapeHtml(site.updatedAt)}</span>
         <a href="${site.repoUrl}" target="_blank" rel="noopener">GitHub</a>
       </footer>
     </div>
