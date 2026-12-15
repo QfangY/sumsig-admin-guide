@@ -1,4 +1,4 @@
-import { figure, callout, steps, table, phoneRow } from './helpers.mjs';
+import { callout, steps, table, phoneRow } from './helpers.mjs';
 
 const overview = {
   slug: 'mini-overview',
@@ -75,7 +75,7 @@ const workbench = {
   <h2 id="open">怎么打开与关闭</h2>
   <ul>
     <li><strong>打开：</strong>在屏幕任意位置向右滑动，工作台面板从侧边滑出。</li>
-    <li><strong>关闭：</strong>向左滑动面板；或点击顶部左侧（部分版本以左滑为主）。</li>
+    <li><strong>关闭：</strong>向左滑动面板即可收起。</li>
   </ul>
   <h2 id="tabs">三个标签</h2>
   ${table(['标签', '显示内容', '可选操作'], [
